@@ -1,5 +1,3 @@
-# MinuteFlow
-
 *MinuteFlow* is a small *spring-boot* library, which allows to easily implement the workflow.
 
 *MinuteFlow* have two unique features, which make it a good choice
@@ -9,4 +7,3 @@ for implementation of the embedded workflow in micro-services:
 
 For more info please check project *wiki*
 or two examples in *test-application* module in the repository.
-
