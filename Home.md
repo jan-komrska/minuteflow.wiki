@@ -9,4 +9,10 @@ for implementation of the embedded workflow in micro-services:
 
 *MinuteFlow* is using:
 1. Java 17
-2. Spring-Boot 3.0.x
+2. Spring-Boot 3.0.13
+
+## Tutorial
+
+Please following examples:
+1. [simple flow with enum state](Simple-Example.md)
+2. flow with multiple parallel states
