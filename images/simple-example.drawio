@@ -1,0 +1,64 @@
+<mxfile host="app.diagrams.net" modified="2024-06-08T03:40:24.909Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:126.0) Gecko/20100101 Firefox/126.0" etag="g6Jnhj0tEN2NBfVt871c" version="24.5.2" type="device">
+  <diagram name="Stránka-1" id="3khf_P0N8HABnKrc2z_v">
+    <mxGraphModel dx="1050" dy="558" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kvmGZBc70v_H11hro4rg-1" value="TASK&lt;br&gt;[OPEN]" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="120" y="150" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="kvmGZBc70v_H11hro4rg-2" value="" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="120" y="85" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="kvmGZBc70v_H11hro4rg-3" value="" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" source="kvmGZBc70v_H11hro4rg-2" parent="1" target="kvmGZBc70v_H11hro4rg-1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="415" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kvmGZBc70v_H11hro4rg-4" value="startTask" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fontColor=#000000;fillColor=#ffffc0;strokeColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="180" y="80" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="kvmGZBc70v_H11hro4rg-5" value="" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;" edge="1" source="kvmGZBc70v_H11hro4rg-4" parent="1" target="kvmGZBc70v_H11hro4rg-7">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kvmGZBc70v_H11hro4rg-6" value="" style="endArrow=open;endFill=1;endSize=8;html=1;rounded=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;strokeColor=#FF0000;" edge="1" parent="1" source="kvmGZBc70v_H11hro4rg-1" target="kvmGZBc70v_H11hro4rg-4">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="330" y="250" as="sourcePoint" />
+            <mxPoint x="490" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kvmGZBc70v_H11hro4rg-7" value="TASK&lt;br&gt;[IN-PROGRESS]" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="290" y="150" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="kvmGZBc70v_H11hro4rg-8" value="finishTask" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fontColor=#000000;fillColor=#ffffc0;strokeColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="360" y="80" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="kvmGZBc70v_H11hro4rg-9" value="" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;" edge="1" source="kvmGZBc70v_H11hro4rg-8" parent="1" target="kvmGZBc70v_H11hro4rg-11">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kvmGZBc70v_H11hro4rg-10" value="" style="endArrow=open;endFill=1;endSize=8;html=1;rounded=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;strokeColor=#FF0000;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="kvmGZBc70v_H11hro4rg-7" target="kvmGZBc70v_H11hro4rg-8">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="190" y="210" as="sourcePoint" />
+            <mxPoint x="390" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kvmGZBc70v_H11hro4rg-11" value="TASK&lt;br&gt;[DONE]" style="html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="460" y="150" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="kvmGZBc70v_H11hro4rg-12" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="550" y="85" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="kvmGZBc70v_H11hro4rg-13" value="" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" edge="1" parent="1" source="kvmGZBc70v_H11hro4rg-11" target="kvmGZBc70v_H11hro4rg-12">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="179.5" y="560" as="targetPoint" />
+            <mxPoint x="179.5" y="520" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

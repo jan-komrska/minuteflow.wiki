@@ -13,6 +13,6 @@ for implementation of the embedded workflow in micro-services:
 
 ## Tutorial
 
-Please following examples:
+Please check following examples:
 1. [simple flow with enum state](Simple-Example)
 2. flow with multiple parallel states
