@@ -115,7 +115,7 @@ The behavior be specified by the special *service*:
 
 ### Usage
 
-Now the client can to use the new workflow:
+Now the client can use the new workflow:
 
 ```
     @Autowired
