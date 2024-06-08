@@ -1,6 +1,7 @@
 ## Description
 
-In this example we will implement following simple workflow:
+In this example we will implement following simple workflow
+(for more info please check classes in package *org.minuteflow.tstapp.mapped*):
 
 ![UML diagram of simple workflow](images/simple-example.png)
 
@@ -42,4 +43,49 @@ public interface TaskManager {
         throw new UnsupportedOperationException();
     }
 }
+```
+
+### States
+
+Now we will define states as spring beans:
+
+```
+    @Bean
+    public State taskStateOpen() {
+        return new BaseState();
+    }
+
+    @Bean
+    public State taskStateInProgress() {
+        return new BaseState();
+    }
+```
+
+### Behavior
+
+For each state we will implement behavior (as was specified in the diagram).
+
+The behavior for each state will be specified in the special *service*:
+1. business methods will be annotated using *@ActionRef*
+2. the service will use *stateManager* to update the state of the task
+3. the *service* will be bound to the specific state by the *controller*
+
+```
+    @Bean
+    public TaskManager taskManagerStateOpen() {
+        return new TaskManager() {
+            @Override
+            @ActionRef
+            public void startTask(TaskEntity task) {
+                log.info("startTask: " + task);
+                stateManager.updateState(task, taskStateOpen(), taskStateInProgress());
+                log.info("  - updated: " + task);
+            }
+        };
+    }
+
+    @Bean
+    public Controller taskControllerStateOpen() {
+        return new BaseController(taskStateOpen(), taskManagerStateOpen());
+    }
 ```
