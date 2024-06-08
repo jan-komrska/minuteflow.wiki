@@ -1,7 +1,7 @@
 ## Description
 
-In this example we will implement following simple workflow
-(for more info please check classes in package *org.minuteflow.tstapp.mapped*):
+In this example we will implement following simple workflow  
+(the whole source code is in *test-application* package *org.minuteflow.tstapp.mapped*):
 
 ![UML diagram of simple workflow](images/simple-example.png)
 
@@ -43,6 +43,18 @@ public interface TaskManager {
         throw new UnsupportedOperationException();
     }
 }
+```
+
+On top of this interface, we will also create a special *proxy*, which will be used by the client to invoke the flow.  
+*Proxy* will be annotated using *Primary*, so it will be automatically used in autowiring.
+
+
+```
+    @Primary
+    @Bean
+    public DispatchProxyFactory<TaskManager> taskManager() {
+        return new DispatchProxyFactory<TaskManager>(TaskManager.class, dispatcher);
+    }
 ```
 
 ### States
@@ -89,3 +101,25 @@ The behavior for each state will be specified in the special *service*:
         return new BaseController(taskStateOpen(), taskManagerStateOpen());
     }
 ```
+
+### Mapping
+
+After we specified the behavior, we need to specify how we will persist spring-boot *states*.  
+This will be done by *StateAccessor*:
+
+```
+    @Bean
+    public StateAccessor taskStateAccessor() {
+        var stateMap = new DualHashBidiMap<TaskEntityState, State>();
+        stateMap.put(TaskEntityState.OPEN, taskStateOpen());
+        stateMap.put(TaskEntityState.IN_PROGRESS, taskStateInProgress());
+        stateMap.put(TaskEntityState.DONE, taskStateDone());
+        //
+        var accessor = new MappedStateAccessor<TaskEntity, TaskEntityState>(TaskEntity.class, TaskEntityState.class);
+        accessor.setStateMap(stateMap);
+        accessor.setStateGetter(TaskEntity::getState);
+        accessor.setStateSetter(TaskEntity::setState);
+        return accessor;
+    }
+```
+
