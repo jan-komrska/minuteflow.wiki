@@ -59,7 +59,8 @@ On top of this interface, we will also create a special *proxy*, which will be u
 
 ### States
 
-Now we will define states as spring beans:
+Now we will define states as spring beans and mapping of the states to the *task* entity
+(the mapping will be implemented by *StateAccessor*):
 
 ```
     @Bean
@@ -70,6 +71,25 @@ Now we will define states as spring beans:
     @Bean
     public State taskStateInProgress() {
         return new BaseState();
+    }
+
+    @Bean
+    public State taskStateDone() {
+        return new BaseState();
+    }
+
+    @Bean
+    public StateAccessor taskStateAccessor() {
+        var stateMap = new DualHashBidiMap<TaskEntityState, State>();
+        stateMap.put(TaskEntityState.OPEN, taskStateOpen());
+        stateMap.put(TaskEntityState.IN_PROGRESS, taskStateInProgress());
+        stateMap.put(TaskEntityState.DONE, taskStateDone());
+        //
+        var accessor = new MappedStateAccessor<TaskEntity, TaskEntityState>(TaskEntity.class, TaskEntityState.class);
+        accessor.setStateMap(stateMap);
+        accessor.setStateGetter(TaskEntity::getState);
+        accessor.setStateSetter(TaskEntity::setState);
+        return accessor;
     }
 ```
 
@@ -99,27 +119,6 @@ The behavior be specified by the special *service*:
     @Bean
     public Controller taskControllerStateOpen() {
         return new BaseController(taskStateOpen(), taskManagerStateOpen());
-    }
-```
-
-### Mapping
-
-After we specified the behavior, we need to specify, how we will persist spring-boot *states*.  
-This will be done by *StateAccessor*:
-
-```
-    @Bean
-    public StateAccessor taskStateAccessor() {
-        var stateMap = new DualHashBidiMap<TaskEntityState, State>();
-        stateMap.put(TaskEntityState.OPEN, taskStateOpen());
-        stateMap.put(TaskEntityState.IN_PROGRESS, taskStateInProgress());
-        stateMap.put(TaskEntityState.DONE, taskStateDone());
-        //
-        var accessor = new MappedStateAccessor<TaskEntity, TaskEntityState>(TaskEntity.class, TaskEntityState.class);
-        accessor.setStateMap(stateMap);
-        accessor.setStateGetter(TaskEntity::getState);
-        accessor.setStateSetter(TaskEntity::setState);
-        return accessor;
     }
 ```
 
