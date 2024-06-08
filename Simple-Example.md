@@ -1,6 +1,6 @@
 ## Description
 
-In this example we will implement following simple workflow  
+In this example we will implement the following simple workflow  
 (the whole source code is in *test-application* package *org.minuteflow.tstapp.mapped*):
 
 ![UML diagram of simple workflow](images/simple-example.png)
@@ -31,7 +31,7 @@ Then we will create interface *TaskManager*, which will contain business operati
 For each method we will:  
 1. annotate *task* using *@EntityRef*
 2. specify default behavior as throwing *UnsupportedOperationException*  
-   (the subclass can choose, which method it will implement)
+   (so the subclass can choose, which method it will implement)
 
 ```
 public interface TaskManager {
@@ -45,8 +45,8 @@ public interface TaskManager {
 }
 ```
 
-On top of this interface, we will also create a special *proxy*, which will be used by the client to invoke the flow.  
-*Proxy* will be annotated using *Primary*, so it will be automatically used in autowiring.
+On top of this interface, we will also create a special *proxy*, which will be used by the client to invoke the workflow.  
+*Proxy* will be annotated using *@Primary*, so it will be automatically used in autowiring.
 
 
 ```
@@ -77,9 +77,9 @@ Now we will define states as spring beans:
 
 For each state we will implement behavior (as was specified in the diagram).
 
-The behavior for each state will be specified in the special *service*:
+The behavior be specified by the special *service*:
 1. business methods will be annotated using *@ActionRef*
-2. the service will use *stateManager* to update the state of the task
+2. the service will use *stateManager* to update the state of the *task*
 3. the *service* will be bound to the specific state by the *controller*
 
 ```
@@ -104,7 +104,7 @@ The behavior for each state will be specified in the special *service*:
 
 ### Mapping
 
-After we specified the behavior, we need to specify how we will persist spring-boot *states*.  
+After we specified the behavior, we need to specify, how we will persist spring-boot *states*.  
 This will be done by *StateAccessor*:
 
 ```
@@ -125,7 +125,7 @@ This will be done by *StateAccessor*:
 
 ### Usage
 
-Now the client can start to use the workflow:
+Now the client can to use the new workflow:
 
 ```
     @Autowired
