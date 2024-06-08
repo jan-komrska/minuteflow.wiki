@@ -123,3 +123,21 @@ This will be done by *StateAccessor*:
     }
 ```
 
+### Usage
+
+Now the client can start to use the workflow:
+
+```
+    @Autowired
+    private TaskManager taskManager;
+
+    public void taskManagerExample() {
+        TaskEntity taskEntity = new TaskEntity();
+        taskEntity.setId(1l);
+        taskEntity.setName("Prepare project");
+        taskEntity.setState(TaskEntityState.OPEN);
+        //
+        taskManager.startTask(taskEntity);
+        taskManager.finishTask(taskEntity);
+    }
+```
