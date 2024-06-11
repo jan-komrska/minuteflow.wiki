@@ -3,7 +3,7 @@
 In this example we will implement the following simple workflow  
 (the whole source code is in *test-application* package *org.minuteflow.tstapp.mapped*):
 
-![UML diagram of simple workflow](images/simple-example.png)
+![UML diagram of the simple workflow](images/simple-example.png)
 
 ### Entity
 
