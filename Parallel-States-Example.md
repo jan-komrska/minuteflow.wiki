@@ -130,3 +130,30 @@ The behavior be specified by the special *service*:
     }
     ...
 ```
+
+### Usage
+
+Now the client can use the new workflow:
+
+```
+    @Autowired
+    private OrderManager orderManager;
+
+    @Autowired
+    private StateManager stateManager;
+
+    @Autowired
+    @Qualifier("orderStateOpen")
+    private State orderStateOpen;
+
+    public void orderManagerExample() {
+        OrderEntity orderEntity = new OrderEntity();
+        orderEntity.setId(2L);
+        orderEntity.setName("Order lunch");
+        stateManager.setStates(orderEntity, Set.of(orderStateOpen));
+        //
+        orderManager.startOrder(orderEntity);
+        orderManager.orderPaymentDone(orderEntity);
+        orderManager.orderPackagingDone(orderEntity);
+    }
+```
