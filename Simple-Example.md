@@ -105,11 +105,13 @@ The behavior be specified by the special *service*:
             }
         };
     }
+    ...
 
     @Bean
     public Controller taskControllerStateOpen() {
         return new BaseController(taskStateOpen(), taskManagerStateOpen());
     }
+    ...
 ```
 
 ### Usage

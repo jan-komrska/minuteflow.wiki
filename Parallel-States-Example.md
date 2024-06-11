@@ -62,3 +62,21 @@ On top of this interface, we will also create a special *proxy*, which will be u
 ```
 
 ### States
+
+Now we will define basic states (as declared in the diagram) and also two calculated states:  
+1. the state for the situation, when the *order* can be finished (the packaging and the payment is done)
+2. the state for the situation, when the *order* cannot be finished
+
+```
+    @Bean
+    public State orderStateOpen() {
+        return new BaseState();
+    }
+    ...
+
+    @Bean
+    public CalculatedState orderStatePaPDone() {
+        return new BaseCalculatedState().applyWhenContainsAll(orderStatePackagingDone(), orderStatePaymentDone());
+    }
+    ...
+```
