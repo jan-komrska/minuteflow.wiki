@@ -94,3 +94,39 @@ Then we will define the mapping of the states to the *order* entity
         return accessor;
     }
 ```
+
+### Behavior
+
+For each state we will implement behavior (as was specified in the diagram).
+
+The behavior be specified by the special *service*:
+1. business methods will be annotated using *@ActionRef*
+2. the service will use *stateManager* to update the state of the *task*
+3. the *service* will be bound to the specific state by the *controller*
+
+```
+    @Bean
+    public OrderManager orderManagerStatePaymentRequested() {
+        return new OrderManager() {
+            @Autowired
+            private OrderManager orderManager;
+
+            @Override
+            @ActionRef
+            public void orderPaymentDone(OrderEntity order) {
+                log.info("orderPaymentDone: " + order);
+                stateManager.updateState(order, orderStatePaymentRequested(), orderStatePaymentDone());
+                log.info("  - updated: " + order);
+                //
+                orderManager.finishOrder(order);
+            }
+        };
+    }
+    ...
+
+    @Bean
+    public Controller orderControllerStatePaymentRequested() {
+        return new BaseController(orderStatePaymentRequested(), orderManagerStatePaymentRequested());
+    }
+    ...
+```
