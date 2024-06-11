@@ -58,7 +58,7 @@ On top of this interface, we will also create a special *proxy*, which will be u
 
 ### States
 
-Now we will define states as spring beans and mapping of the states to the *task* entity  
+Now we will define states as spring beans and the mapping of the states to the *task* entity  
 (the mapping will be implemented by *StateAccessor*):
 
 ```

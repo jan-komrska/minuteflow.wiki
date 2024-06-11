@@ -80,3 +80,17 @@ Now we will define basic states (as declared in the diagram) and also two calcul
     }
     ...
 ```
+
+Then we will define the mapping of the states to the *order* entity  
+(the mapping will be implemented by *StateAccessor*):
+
+```
+    @Bean
+    public StateAccessor orderStateAccessor() {
+        var accessor = new JsonStateAccessor<OrderEntity>(OrderEntity.class);
+        accessor.setStateGetter(OrderEntity::getStates);
+        accessor.setStateSetter(OrderEntity::setStates);
+        accessor.setCalculatedStates(orderStatePaPDone(), orderStatePaPNotDone());
+        return accessor;
+    }
+```
