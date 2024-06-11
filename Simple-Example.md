@@ -48,7 +48,6 @@ public interface TaskManager {
 On top of this interface, we will also create a special *proxy*, which will be used by the client to invoke the workflow.  
 *Proxy* will be annotated using *@Primary*, so it will be automatically used in autowiring.
 
-
 ```
     @Primary
     @Bean

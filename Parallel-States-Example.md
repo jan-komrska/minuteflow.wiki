@@ -4,3 +4,61 @@ In this example we will implement the following workflow
 (the whole source code is in *test-application* package *org.minuteflow.tstapp.json*):
 
 ![UML diagram of the workflow](images/parallel-states-example.png)
+
+### Entity
+
+First we will define *Order* entity:
+
+```
+@Getter
+@Setter
+@NoArgsConstructor
+@ToString
+public class OrderEntity {
+    private Long id;
+    private String name;
+    private String states;
+}
+```
+
+### Operations
+
+Then we will create interface *OrderManager*, which will contain business operations.
+For each method we will:  
+1. annotate *order* using *@EntityRef*
+2. specify default behavior as throwing *UnsupportedOperationException*  
+   (so the subclass can choose, which method it will implement)
+
+```
+public interface OrderManager {
+    public default void startOrder(@EntityRef OrderEntity order) {
+        throw new UnsupportedOperationException();
+    }
+
+    public default void finishOrder(@EntityRef OrderEntity order) {
+        throw new UnsupportedOperationException();
+    }
+
+    public default void orderPaymentDone(@EntityRef OrderEntity order) {
+        throw new UnsupportedOperationException();
+    }
+
+    public default void orderPackagingDone(@EntityRef OrderEntity order) {
+        throw new UnsupportedOperationException();
+    }
+}
+```
+
+On top of this interface, we will also create a special *proxy*, which will be used by the client to invoke the workflow.  
+*Proxy* will be annotated using *@Primary*, so it will be automatically used in autowiring.
+
+
+```
+    @Primary
+    @Bean
+    public DispatchProxyFactory<OrderManager> orderManager() {
+        return new DispatchProxyFactory<OrderManager>(OrderManager.class, dispatcher);
+    }
+```
+
+### States
