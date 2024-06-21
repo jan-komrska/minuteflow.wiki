@@ -1,7 +1,10 @@
 ## Description
 
-In this example we will show the support of object-oriented features for domain entities  
-(the whole source code is in *test-application* package *org.minuteflow.tstapp.oop*):
+In this example we will show the support of object-oriented features for domain entities:
+- inheritance
+- polymorphism
+
+The whole source code is in *test-application* package *org.minuteflow.tstapp.oop*.
 
 ![UML diagram of domain entities](images/oop-example.png)
 
@@ -35,6 +38,10 @@ For each method we will:
 
 ```
 public interface AnimalManager {
+    public default void move(@EntityRef AnimalEntity animal) {
+        throw new UnsupportedOperationException();
+    }
+
     public default void makeSound(@EntityRef AnimalEntity animal) {
         throw new UnsupportedOperationException();
     }
@@ -55,27 +62,25 @@ On top of this interface, we will also create a special *proxy*, which will be u
 
 ### States
 
-Now we will define a special state for each animal type and the mapping of the states to the *animal* entity  
+Now we will define a parent state for all mammals, then its substates for dogs and cats  
+and finally the mapping of the states to the *animal* entity  
 (the mapping will be implemented by *StateAccessor*):
 
 ```
     @Bean
-    public State animalStateDog() {
+    public State animalStateMammal() {
         return new BaseState();
+    }
+
+    @Bean
+    public State animalStateDog() {
+        return new BasePropertyState(animalStateMammal()).withProperty("type", AnimalEntityType.DOG);
     }
     ...
 
     @Bean
     public StateAccessor animalStateAccessor() {
-        var stateMap = new DualHashBidiMap<AnimalEntityType, State>();
-        stateMap.put(AnimalEntityType.DOG, animalStateDog());
-        stateMap.put(AnimalEntityType.CAT, animalStateCat());
-        //
-        var accessor = new MappedStateAccessor<AnimalEntity, AnimalEntityType>(AnimalEntity.class, AnimalEntityType.class);
-        accessor.setStateMap(stateMap);
-        accessor.setStateGetter(AnimalEntity::getType);
-        accessor.setStateSetter(AnimalEntity::setType);
-        return accessor;
+        return new PropertyStateAccessor<AnimalEntity>(AnimalEntity.class).withManagedStates(animalStateCat(), animalStateDog());
     }
 ```
 
@@ -88,6 +93,19 @@ The behavior will be specified by the special *service*:
 2. the *service* will be bound to the specific state by the *controller*
 
 ```
+    @ControllerRef("animalStateMammal")
+    @Bean
+    public AnimalManager animalManagerStateMammal() {
+        return new AnimalManager() {
+            @Override
+            @ActionRef
+            public void move(AnimalEntity animal) {
+                log.info(animal + " is moving.");
+            }
+        };
+    }
+
+    @ControllerRef("animalStateDog")
     @Bean
     public AnimalManager animalManagerStateDog() {
         return new AnimalManager() {
@@ -97,12 +115,6 @@ The behavior will be specified by the special *service*:
                 log.info(animal + " make sound: woof woof.");
             }
         };
-    }
-    ...
-
-    @Bean
-    public Controller animalControllerStateDog() {
-        return new BaseController(animalStateDog(), animalManagerStateDog());
     }
     ...
 ```
@@ -126,7 +138,9 @@ Now the client can use the new workflow:
         cat.setName("Molly");
         cat.setType(AnimalEntityType.CAT);
         //
+        animalManager.move(dog);
         animalManager.makeSound(dog);
+        animalManager.move(cat);
         animalManager.makeSound(cat);
     }
 ```
