@@ -64,22 +64,13 @@ Now we will define states as spring beans and the mapping of the states to the *
 ```
     @Bean
     public State taskStateOpen() {
-        return new BaseState();
+        return new BasePropertyState().withProperty("state", TaskEntityState.OPEN);
     }
     ...
 
     @Bean
     public StateAccessor taskStateAccessor() {
-        var stateMap = new DualHashBidiMap<TaskEntityState, State>();
-        stateMap.put(TaskEntityState.OPEN, taskStateOpen());
-        stateMap.put(TaskEntityState.IN_PROGRESS, taskStateInProgress());
-        stateMap.put(TaskEntityState.DONE, taskStateDone());
-        //
-        var accessor = new MappedStateAccessor<TaskEntity, TaskEntityState>(TaskEntity.class, TaskEntityState.class);
-        accessor.setStateMap(stateMap);
-        accessor.setStateGetter(TaskEntity::getState);
-        accessor.setStateSetter(TaskEntity::setState);
-        return accessor;
+        return new PropertyStateAccessor<TaskEntity>(TaskEntity.class).withManagedStates(taskStateOpen(), taskStateInProgress(), taskStateDone());
     }
 ```
 
@@ -93,8 +84,9 @@ The behavior be specified by the special *service*:
 3. the *service* will be bound to the specific state by the *controller*
 
 ```
+    @ControllerRef("taskStateOpen")
     @Bean
-    public TaskManager taskManagerStateOpen() {
+    public TaskManager taskManagerStateOpen(@Autowired StateManager stateManager) {
         return new TaskManager() {
             @Override
             @ActionRef
@@ -104,12 +96,6 @@ The behavior be specified by the special *service*:
                 log.info("  - updated: " + task);
             }
         };
-    }
-    ...
-
-    @Bean
-    public Controller taskControllerStateOpen() {
-        return new BaseController(taskStateOpen(), taskManagerStateOpen());
     }
     ...
 ```
