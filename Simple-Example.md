@@ -119,7 +119,7 @@ Now the client can use the new workflow:
     }
 ```
 
-### Source
+### Sources
 
 For more details please check sources:
 - [TaskEntity.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/mapped/TaskEntity.java)
