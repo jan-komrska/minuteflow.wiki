@@ -157,3 +157,11 @@ Now the client can use the new workflow:
         orderManager.orderPackagingDone(orderEntity);
     }
 ```
+
+### Sources
+
+For more details please check sources:
+- [OrderEntity.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/json/OrderEntity.java)
+- [OrderManager.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/json/OrderManager.java)
+- [OrderFlowConfiguration.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/json/OrderFlowConfiguration.java)
+
