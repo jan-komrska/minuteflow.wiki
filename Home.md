@@ -3,9 +3,7 @@
 *MinuteFlow* is a small *spring-boot* library, which is using domain-driven design in order to implement  
 the business logic (or the business workflow) on top of the domain entities.
 
-*MinuteFlow* add object-oriented features to *spring-boot* (see [OOP example](OOP-Example)):
-- inheritance
-- polymorphism
+*MinuteFlow* adds object-oriented features to *spring-boot* (see [object-oriented features](OOP-Example)).
 
 *MinuteFlow* has two unique features, which make it a good choice for implementation  
 of the embedded workflow in micro-services (see [simple flow](Simple-Example)):
