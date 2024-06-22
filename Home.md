@@ -1,6 +1,5 @@
 ## MinuteFlow
 
-
 *MinuteFlow* is a small *spring-boot* library, which is using domain-driven design in order to implement  
 the business logic (or the business workflow) on top of the domain entities.
 
