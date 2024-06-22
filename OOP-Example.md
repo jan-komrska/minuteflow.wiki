@@ -79,8 +79,9 @@ and finally the mapping of the states to the *animal* entity
     ...
 
     @Bean
-    public StateAccessor animalStateAccessor() {
-        return new PropertyStateAccessor<AnimalEntity>(AnimalEntity.class).withManagedStates(animalStateCat(), animalStateDog());
+    public StateAccessor animalStateAccessor(@Autowired StateCollection stateCollection) {
+        return new PropertyStateAccessor<AnimalEntity>(AnimalEntity.class). //
+                withManagedStates(stateCollection.getAllStates("animalState*"));
     }
 ```
 

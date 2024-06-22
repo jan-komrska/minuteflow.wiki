@@ -69,8 +69,9 @@ Now we will define states as spring beans and the mapping of the states to the *
     ...
 
     @Bean
-    public StateAccessor taskStateAccessor() {
-        return new PropertyStateAccessor<TaskEntity>(TaskEntity.class).withManagedStates(taskStateOpen(), taskStateInProgress(), taskStateDone());
+    public StateAccessor taskStateAccessor(@Autowired StateCollection stateCollection) {
+        return new PropertyStateAccessor<TaskEntity>(TaskEntity.class). //
+                withManagedStates(stateCollection.getAllStates("taskState*"));
     }
 ```
 

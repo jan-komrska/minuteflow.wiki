@@ -86,12 +86,10 @@ Then we will define the mapping of the states to the *order* entity
 
 ```
     @Bean
-    public StateAccessor orderStateAccessor() {
-        var accessor = new JsonStateAccessor<OrderEntity>(OrderEntity.class);
-        accessor.setStateGetter(OrderEntity::getStates);
-        accessor.setStateSetter(OrderEntity::setStates);
-        accessor.setCalculatedStates(orderStatePaPDone(), orderStatePaPNotDone());
-        return accessor;
+    public StateAccessor orderStateAccessor(@Autowired StateCollection stateCollection) {
+        return new JsonStateAccessor<OrderEntity>(OrderEntity.class). //
+                withAccessors(OrderEntity::getStates, OrderEntity::setStates). //
+                withManagedStates(stateCollection.getAllStates("orderState*"));
     }
 ```
 
