@@ -144,3 +144,11 @@ Now the client can use the new workflow:
         animalManager.makeSound(cat);
     }
 ```
+
+### Source
+
+For more details please check sources:
+- [AnimalEntity.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/oop/AnimalEntity.java)
+- [AnimalEntityType.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/oop/AnimalEntityType.java)
+- [AnimalManager.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/oop/AnimalManager.java)
+- [AnimalConfiguration.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/oop/AnimalConfiguration.java)
