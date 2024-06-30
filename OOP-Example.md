@@ -50,11 +50,11 @@ public interface AnimalManager {
 
 ### Configuration
 
-Now we can implement spring-boot *AnimalConfiguration*, which will declare domain classes and high-level business logic.  
-*AnimalConfiguration* will be standard spring-boot *@Configuration* with following additional annotations:
+Now we can implement *AnimalConfiguration* with domain classes and high-level business logic.  
+*AnimalConfiguration* will be spring-boot *@Configuration* with following annotations:
 1. import *MinuteFlowConfiguration*
-2. register *AnimalEntity*
-3. register *AnimalManager*
+2. register *AnimalManager*
+3. register *AnimalEntity* and bind it to all animal classes
 
 ```
 @Slf4j
@@ -67,8 +67,9 @@ public class AnimalConfiguration {
 
 ### Classes
 
-Now we will define states, which will represent domain classes. One (abstract) state will represent all *mammals*.  
-The child states will represent dogs and cats and they will also specify mapping to *AnimalEntity*.
+Now we will define states, which will represent domain classes.  
+1. one (abstract) state for all *mammals*.  
+2. child states for dogs and cats with mapping to *AnimalEntity*.
 
 ```
     @Bean
@@ -85,7 +86,7 @@ The child states will represent dogs and cats and they will also specify mapping
 
 ### Behavior
 
-For each state (domain class) we will implement desired behavior. The behavior will be specified by the special *service*:  
+For each domain class (state) we will specify desired behavior in the special *service*:  
 1. business methods will be annotated using *@ActionRef*
 2. the *service* will be bound to the specific state by the *controller*
 
