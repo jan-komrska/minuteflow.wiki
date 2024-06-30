@@ -1,7 +1,7 @@
 ## Description
 
 In this example we will implement the following workflow  
-(the whole source code is in *test-application* package *org.minuteflow.tstapp.json*):
+(the whole source code is in *test-application* package *org.minuteflow.tstapp.multi*):
 
 ![UML diagram of the workflow](images/parallel-states-example.png)
 
@@ -17,7 +17,7 @@ First we will define *Order* entity:
 public class OrderEntity {
     private Long id;
     private String name;
-    private String states;
+    private Set<String> states;
 }
 ```
 
@@ -49,82 +49,63 @@ public interface OrderManager {
 }
 ```
 
-On top of this interface, we will also create a special *proxy*, which will be used by the client to invoke the workflow.  
-*Proxy* will be annotated using *@Primary*, so it will be automatically used in autowiring.
+### Configuration
 
+Now we can implement *OrderConfiguration* with states and high-level business logic.  
+*OrderConfiguration* will be spring-boot *@Configuration* with following annotations:
+1. import *MinuteFlowConfiguration*
+2. register *OrderManager*
+3. register *OrderEntity* and bind it to all task states
 
 ```
-    @Primary
-    @Bean
-    public DispatchProxyFactory<OrderManager> orderManager() {
-        return new DispatchProxyFactory<OrderManager>(OrderManager.class, dispatcher);
-    }
+@Slf4j
+@Configuration
+@Import(MinuteFlowConfiguration.class)
+@MinuteServiceRef(OrderManager.class)
+@MinuteEntityRef(entityClass = OrderEntity.class, statePattern = { "orderState*", "orderManager*" })
+public class OrderFlowConfiguration {
 ```
 
 ### States
 
-Now we will define basic states (as was specified in the diagram) and also two calculated states:  
-1. the state for the situation, when the *order* can be finished (the packaging and the payment is done)
-2. the state for the situation, when the *order* cannot be finished
+Then we will define states as spring beans with mapping to the *order* entity:
 
 ```
     @Bean
     public State orderStateOpen() {
-        return new BaseState();
+        return new BasePropertyState().withStateNameProperty("states");
     }
     ...
-
-    @Bean
-    public CalculatedState orderStatePaPDone() {
-        return new BaseCalculatedState().applyWhenContainsAll(orderStatePackagingDone(), orderStatePaymentDone());
-    }
-    ...
-```
-
-Then we will define the mapping of the states to the *order* entity  
-(the mapping will be implemented by *StateAccessor*):
-
-```
-    @Bean
-    public StateAccessor orderStateAccessor(@Autowired StateCollection stateCollection) {
-        return new JsonStateAccessor<OrderEntity>(OrderEntity.class). //
-                withAccessors(OrderEntity::getStates, OrderEntity::setStates). //
-                withManagedStates(stateCollection.getAllStates("orderState*"));
-    }
 ```
 
 ### Behavior
 
 For each state we will implement behavior (as was specified in the diagram).
 
-The behavior be specified by the special *service*:
+The behavior will be specified by the workflow service:
 1. business methods will be annotated using *@ActionRef*
 2. the service will use *stateManager* to update the state of the *task*
-3. the *service* will be bound to the specific state by the *controller*
+3. the *service* will be bound to specified states by the *controller*
+
+The workflow service is a standard service and it can use any *spring-boot* functionality  
+(dependency injection, asynchronous processing, O/R mapping, etc.):
 
 ```
+    @ControllerRef(type = ControllerRefType.AND, value = { "orderStatePaymentDone", "orderStatePackagingDone" })
     @Bean
-    public OrderManager orderManagerStatePaymentRequested() {
+    public OrderManager orderManagerStatePaPDone(@Autowired StateManager stateManager) {
         return new OrderManager() {
-            @Autowired
-            private OrderManager orderManager;
-
             @Override
             @ActionRef
-            public void orderPaymentDone(OrderEntity order) {
-                log.info("orderPaymentDone: " + order);
-                stateManager.updateState(order, orderStatePaymentRequested(), orderStatePaymentDone());
+            public void finishOrder(OrderEntity order) {
+                log.info("finishOrder: " + order);
+                stateManager.updateState(order, //
+                        new State[] { orderStatePaymentDone(), orderStatePackagingDone() }, //
+                        new State[] { orderStateDone() } //
+                );
                 log.info("  - updated: " + order);
-                //
-                orderManager.finishOrder(order);
             }
         };
-    }
-    ...
-
-    @Bean
-    public Controller orderControllerStatePaymentRequested() {
-        return new BaseController(orderStatePaymentRequested(), orderManagerStatePaymentRequested());
     }
     ...
 ```
@@ -159,7 +140,7 @@ Now the client can use the new workflow:
 ### Sources
 
 For more details please check sources:
-- [OrderEntity.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/json/OrderEntity.java)
-- [OrderManager.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/json/OrderManager.java)
-- [OrderFlowConfiguration.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/json/OrderFlowConfiguration.java)
+- [OrderEntity.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/multi/OrderEntity.java)
+- [OrderManager.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/multi/OrderManager.java)
+- [OrderFlowConfiguration.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/multi/OrderFlowConfiguration.java)
 
