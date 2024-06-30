@@ -72,7 +72,12 @@ Then we will define states as spring beans with mapping to the *order* entity:
 
 ```
     @Bean
-    public State orderStateOpen() {
+    public State orderStatePaymentDone() {
+        return new BasePropertyState().withStateNameProperty("states");
+    }
+
+    @Bean
+    public State orderStatePackagingDone() {
         return new BasePropertyState().withStateNameProperty("states");
     }
     ...
@@ -84,7 +89,7 @@ For each state we will implement behavior (as was specified in the diagram).
 
 The behavior will be specified by the workflow service:
 1. business methods will be annotated using *@ActionRef*
-2. the service will use *stateManager* to update the state of the *task*
+2. the service will use *stateManager* to update the state of the *order*
 3. the *service* will be bound to specified states by the *controller*
 
 The workflow service is a standard service and it can use any *spring-boot* functionality  
