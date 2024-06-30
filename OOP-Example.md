@@ -54,7 +54,7 @@ Now we can implement *AnimalConfiguration* with domain classes and high-level bu
 *AnimalConfiguration* will be spring-boot *@Configuration* with following annotations:
 1. import *MinuteFlowConfiguration*
 2. register *AnimalManager*
-3. register *AnimalEntity* and bind it to all animal classes
+3. register *AnimalEntity* and bind it to all animal classes (states)
 
 ```
 @Slf4j
@@ -69,7 +69,7 @@ public class AnimalConfiguration {
 
 Now we will define states, which will represent domain classes.  
 1. one (abstract) state for all *mammals*.  
-2. child states for dogs and cats with mapping to *AnimalEntity*.
+2. child states (for dogs and cats) with mapping to *AnimalEntity*.
 
 ```
     @Bean
