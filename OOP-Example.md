@@ -67,7 +67,7 @@ public class AnimalConfiguration {
 
 ### Classes
 
-Now we will define states, which will represent domain classes.  
+Then we will define states, which will represent domain classes.  
 1. one (abstract) state for all *mammals*.  
 2. child states (for dogs and cats) with mapping to *AnimalEntity*.
 
@@ -119,7 +119,7 @@ For each domain class (state) we will specify desired behavior in the special *s
 
 ### Usage
 
-Now the client can use the new workflow:
+Finally the client can use new domain entities:
 
 ```
     @Autowired
