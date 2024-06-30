@@ -45,21 +45,26 @@ public interface TaskManager {
 }
 ```
 
-On top of this interface, we will also create a special *proxy*, which will be used by the client to invoke the workflow.  
-*Proxy* will be annotated using *@Primary*, so it will be automatically used in autowiring.
+### Configuration
+
+Now we can implement *TaskConfiguration* with states and high-level business logic.  
+*TaskConfiguration* will be spring-boot *@Configuration* with following annotations:
+1. import *MinuteFlowConfiguration*
+2. register *TaskManager*
+3. register *TaskEntity* and bind it to all task states
 
 ```
-    @Primary
-    @Bean
-    public DispatchProxyFactory<TaskManager> taskManager() {
-        return new DispatchProxyFactory<TaskManager>(TaskManager.class, dispatcher);
-    }
+@Slf4j
+@Configuration
+@Import(MinuteFlowConfiguration.class)
+@MinuteServiceRef(TaskManager.class)
+@MinuteEntityRef(entityClass = TaskEntity.class, statePattern = "taskState*")
+public class TaskFlowConfiguration {
 ```
 
 ### States
 
-Now we will define states as spring beans and the mapping of the states to the *task* entity  
-(the mapping will be implemented by *StateAccessor*):
+Now we will define states as spring beans with mapping to the *task* entity:
 
 ```
     @Bean
@@ -67,12 +72,6 @@ Now we will define states as spring beans and the mapping of the states to the *
         return new BasePropertyState().withProperty("state", TaskEntityState.OPEN);
     }
     ...
-
-    @Bean
-    public StateAccessor taskStateAccessor(@Autowired StateCollection stateCollection) {
-        return new PropertyStateAccessor<TaskEntity>(TaskEntity.class). //
-                withManagedStates(stateCollection.getAllStates("taskState*"));
-    }
 ```
 
 ### Behavior
