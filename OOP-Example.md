@@ -90,7 +90,7 @@ For each domain class (state) we will specify desired behavior in the domain *se
 1. business methods will be annotated using *@ActionRef*
 2. the *service* will be bound to the specific state by the *controller*
 
-The domain service is standard spring-boot service and it can use any *spring-boot* functionality  
+The domain service is a standard service and it can use any *spring-boot* functionality  
 (dependency injection, asynchronous processing, O/R mapping, etc.):
 
 ```
