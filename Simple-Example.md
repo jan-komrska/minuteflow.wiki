@@ -64,7 +64,7 @@ public class TaskFlowConfiguration {
 
 ### States
 
-Now we will define states as spring beans with mapping to the *task* entity:
+Then we will define states as spring beans with mapping to the *task* entity:
 
 ```
     @Bean
@@ -102,7 +102,7 @@ The behavior be specified by the special *service*:
 
 ### Usage
 
-Now the client can use the new workflow:
+Finally the client can use the new workflow:
 
 ```
     @Autowired
