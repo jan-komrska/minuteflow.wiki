@@ -55,7 +55,7 @@ Now we can implement *OrderConfiguration* with states and high-level business lo
 *OrderConfiguration* will be spring-boot *@Configuration* with following annotations:
 1. import *MinuteFlowConfiguration*
 2. register *OrderManager*
-3. register *OrderEntity* and bind it to all task states
+3. register *OrderEntity* and bind it to all order states
 
 ```
 @Slf4j
