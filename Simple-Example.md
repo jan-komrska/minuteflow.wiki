@@ -1,7 +1,7 @@
 ## Description
 
 In this example we will implement the following simple workflow  
-(the whole source code is in *test-application* package *org.minuteflow.tstapp.mapped*):
+(the whole source code is in *test-application* package *org.minuteflow.tstapp.simple*):
 
 ![UML diagram of the simple workflow](images/simple-example.png)
 
@@ -78,10 +78,13 @@ Then we will define states as spring beans with mapping to the *task* entity:
 
 For each state we will implement behavior (as was specified in the diagram).
 
-The behavior be specified by the special *service*:
+The behavior will be specified by the workflow service:
 1. business methods will be annotated using *@ActionRef*
 2. the service will use *stateManager* to update the state of the *task*
 3. the *service* will be bound to the specific state by the *controller*
+
+The workflow service is a standard service and it can use any *spring-boot* functionality  
+(dependency injection, asynchronous processing, O/R mapping, etc.):
 
 ```
     @ControllerRef("taskStateOpen")
