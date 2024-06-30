@@ -48,23 +48,27 @@ public interface AnimalManager {
 }
 ```
 
-On top of this interface, we will also create a special *proxy*, which will be used by the client to invoke the workflow.  
-*Proxy* will be annotated using *@Primary*, so it will be automatically used in autowiring.
+### Configuration
 
+Now we can implement spring-boot *AnimalConfiguration*, which will declare domain classes and high-level business logic.  
+*AnimalConfiguration* will be standard spring-boot *@Configuration* with following additional annotations:
+1. import *MinuteFlowConfiguration*
+2. register *AnimalEntity*
+3. register *AnimalManager*
 
 ```
-    @Primary
-    @Bean
-    public DispatchProxyFactory<AnimalManager> animalManager() {
-        return new DispatchProxyFactory<AnimalManager>(AnimalManager.class, dispatcher);
-    }
+@Slf4j
+@Configuration
+@Import(MinuteFlowConfiguration.class)
+@MinuteServiceRef(AnimalManager.class)
+@MinuteEntityRef(entityClass = AnimalEntity.class, statePattern = "animalState*")
+public class AnimalConfiguration {
 ```
 
-### States
+### Classes
 
-Now we will define a parent state for all mammals, then its substates for dogs and cats  
-and finally the mapping of the states to the *animal* entity  
-(the mapping will be implemented by *StateAccessor*):
+Now we will define states, which will represent domain classes. One (abstract) state will represent all *mammals*.  
+The child states will represent dogs and cats and they will also specify mapping to *AnimalEntity*.
 
 ```
     @Bean
@@ -77,19 +81,11 @@ and finally the mapping of the states to the *animal* entity
         return new BasePropertyState(animalStateMammal()).withProperty("type", AnimalEntityType.DOG);
     }
     ...
-
-    @Bean
-    public StateAccessor animalStateAccessor(@Autowired StateCollection stateCollection) {
-        return new PropertyStateAccessor<AnimalEntity>(AnimalEntity.class). //
-                withManagedStates(stateCollection.getAllStates("animalState*"));
-    }
 ```
 
 ### Behavior
 
-For each state (animal type) we will implement desired behavior.
-
-The behavior will be specified by the special *service*:
+For each state (domain class) we will implement desired behavior. The behavior will be specified by the special *service*:  
 1. business methods will be annotated using *@ActionRef*
 2. the *service* will be bound to the specific state by the *controller*
 
