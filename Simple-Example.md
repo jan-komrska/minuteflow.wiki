@@ -123,7 +123,7 @@ Now the client can use the new workflow:
 ### Sources
 
 For more details please check sources:
-- [TaskEntity.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/mapped/TaskEntity.java)
-- [TaskEntityState.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/mapped/TaskEntityState.java)
-- [TaskManager.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/mapped/TaskManager.java)
-- [TaskFlowConfiguration.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/mapped/TaskFlowConfiguration.java)
+- [TaskEntity.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/simple/TaskEntity.java)
+- [TaskEntityState.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/simple/TaskEntityState.java)
+- [TaskManager.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/simple/TaskManager.java)
+- [TaskFlowConfiguration.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/simple/TaskFlowConfiguration.java)
