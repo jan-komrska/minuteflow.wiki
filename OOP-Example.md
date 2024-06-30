@@ -86,9 +86,12 @@ Then we will define states, which will represent domain classes.
 
 ### Behavior
 
-For each domain class (state) we will specify desired behavior in the special *service*:  
+For each domain class (state) we will specify desired behavior in the domain *service*:  
 1. business methods will be annotated using *@ActionRef*
 2. the *service* will be bound to the specific state by the *controller*
+
+The domain service is standard spring-boot service and it can use any *spring-boot* functionality  
+(dependency injection, asynchronous processing, O/R mapping, etc.):
 
 ```
     @ControllerRef("animalStateMammal")
