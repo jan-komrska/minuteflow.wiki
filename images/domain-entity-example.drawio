@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" modified="2024-07-20T11:15:43.537Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0" etag="KrvRtSAixhLkNrjqFILy" version="24.7.2" type="device">
+<mxfile host="app.diagrams.net" modified="2024-07-20T11:22:31.024Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0" etag="www5xyyh0ytwMUnMou2Q" version="24.7.2" type="device">
   <diagram name="Stránka-1" id="b37XZ1w0GxYJL_T5ySTf">
     <mxGraphModel dx="952" dy="505" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
@@ -33,7 +33,7 @@
             <mxPoint x="140" y="80" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="JmBevsr6ww2mbW7a6HaQ-7" value="ORDER&lt;br&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;[PACKAGING_REQUESTED]&lt;/font&gt;" style="html=1;whiteSpace=wrap;" parent="1" vertex="1">
+        <mxCell id="JmBevsr6ww2mbW7a6HaQ-7" value="ORDER&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;[PACKAGING_REQUESTED]&lt;/font&gt;" style="html=1;whiteSpace=wrap;" parent="1" vertex="1">
           <mxGeometry x="200" y="120" width="160" height="40" as="geometry" />
         </mxCell>
         <mxCell id="JmBevsr6ww2mbW7a6HaQ-8" value="" style="endArrow=open;endFill=1;endSize=8;html=1;rounded=0;strokeColor=#ff0000;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" parent="1" source="JmBevsr6ww2mbW7a6HaQ-4" target="JmBevsr6ww2mbW7a6HaQ-7" edge="1">
@@ -74,7 +74,7 @@
             <mxPoint x="340" y="200" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="JmBevsr6ww2mbW7a6HaQ-17" value="" style="endArrow=open;endFill=1;endSize=8;html=1;rounded=0;strokeColor=#FF0000;entryX=0.25;entryY=1;entryDx=0;entryDy=0;exitX=0.7;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" target="JmBevsr6ww2mbW7a6HaQ-14" edge="1" source="JmBevsr6ww2mbW7a6HaQ-15">
+        <mxCell id="JmBevsr6ww2mbW7a6HaQ-17" value="" style="endArrow=open;endFill=1;endSize=8;html=1;rounded=0;strokeColor=#FF0000;entryX=0.25;entryY=1;entryDx=0;entryDy=0;exitX=0.7;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="JmBevsr6ww2mbW7a6HaQ-15" target="JmBevsr6ww2mbW7a6HaQ-14" edge="1">
           <mxGeometry width="160" relative="1" as="geometry">
             <mxPoint x="421.5" y="240" as="sourcePoint" />
             <mxPoint x="334" y="370" as="targetPoint" />
