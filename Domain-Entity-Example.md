@@ -42,17 +42,17 @@ CREATE TABLE tstapp_order (
 
 ### Operations
 
-Then we will create interface *OrderManager*, which will contain following methods:
+Then we will create interface *OrderManager*, which will contain methods for *order* entity:
 - constructor *createOrder*  
 - method *startOrder*
 - method *finishOrder*
 - method *orderPaymentDone*
 - method *orderPackagingDone*
 
-All instance methods contains reference to current order (similar to java *this* reference).  
-The *order* reference is annotated using *@EntityRef* and it is wrapped inside *Source*.
+All instance methods should specify a reference to the current *order* (similar to java *this* reference).  
+A such reference is annotated using *@EntityRef* and it is wrapped inside *Source*.
 
-All methods have default behavior as throwing *UnsupportedOperationException*  
+Additionally all methods should specify default behavior as throwing *UnsupportedOperationException*  
 (so the subclass can choose, which method it will implement).
 
 ```
