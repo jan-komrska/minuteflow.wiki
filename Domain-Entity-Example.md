@@ -7,7 +7,7 @@ In this example we will implement the following workflow
 
 ### Entity
 
-First we will define *Order* entity and its repository *OrderEntityRepository*:
+First we will create *Order* entity and its repository *OrderEntityRepository*:
 
 ```
 @Getter
@@ -31,7 +31,7 @@ public interface OrderEntityRepository extends JpaRepository<OrderEntity, Long> 
 }
 ```
 
-and we will create also its provisioning *SQL* for *FlyWay*:
+with following provisioning *SQL*:
 ```
 CREATE TABLE tstapp_order (
     id        INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -42,9 +42,7 @@ CREATE TABLE tstapp_order (
 
 ### Operations
 
-Then we will create interface *OrderManager*, which will contain business operations.
-
-*OrderManager* will contain:
+Then we will create interface *OrderManager*, which will contain following methods:
 - constructor *createOrder*  
 - method *startOrder*
 - method *finishOrder*
@@ -52,7 +50,7 @@ Then we will create interface *OrderManager*, which will contain business operat
 - method *orderPackagingDone*
 
 All instance methods contains reference to current order (similar to java *this* reference).  
-The *order *reference is annotated using *@EntityRef* and it is wrapped inside *Source*.
+The *order* reference is annotated using *@EntityRef* and it is wrapped inside *Source*.
 
 All methods have default behavior as throwing *UnsupportedOperationException*  
 (so the subclass can choose, which method it will implement).
