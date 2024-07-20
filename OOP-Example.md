@@ -60,7 +60,7 @@ Now we can implement *AnimalConfiguration* with domain classes and high-level bu
 @Slf4j
 @Configuration
 @Import(MinuteFlowConfiguration.class)
-@MinuteServiceRef(AnimalManager.class)
+@MinuteServiceRef(serviceClass = AnimalManager.class)
 @MinuteEntityRef(entityClass = AnimalEntity.class, statePattern = "animalState*")
 public class AnimalConfiguration {
 ```

@@ -57,7 +57,7 @@ Now we can implement *TaskConfiguration* with states and high-level business log
 @Slf4j
 @Configuration
 @Import(MinuteFlowConfiguration.class)
-@MinuteServiceRef(TaskManager.class)
+@MinuteServiceRef(serviceClass = TaskManager.class)
 @MinuteEntityRef(entityClass = TaskEntity.class, statePattern = "taskState*")
 public class TaskFlowConfiguration {
 ```
@@ -70,6 +70,11 @@ Then we will define states as spring beans with mapping to the *task* entity:
     @Bean
     public State taskStateOpen() {
         return new BasePropertyState().withProperty("state", TaskEntityState.OPEN);
+    }
+
+    @Bean
+    public State taskStateInProgress() {
+        return new BasePropertyState().withProperty("state", TaskEntityState.IN_PROGRESS);
     }
     ...
 ```
