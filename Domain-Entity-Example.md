@@ -7,43 +7,75 @@ In this example we will implement the following workflow
 
 ### Entity
 
-First we will define *Order* entity:
+First we will define *Order* entity and its repository *OrderEntityRepository*:
 
 ```
 @Getter
 @Setter
 @NoArgsConstructor
 @ToString
+@Entity
+@Table(name = "tstapp_order")
 public class OrderEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String name;
+
+    @Convert(converter = SetToStringConverter.class)
     private Set<String> states;
 }
+
+public interface OrderEntityRepository extends JpaRepository<OrderEntity, Long> {
+}
+```
+
+and we will create also its provisioning *SQL* for *FlyWay*:
+```
+CREATE TABLE tstapp_order (
+    id        INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    name      VARCHAR(100) NOT NULL,
+    states    VARCHAR(5000)
+);
 ```
 
 ### Operations
 
 Then we will create interface *OrderManager*, which will contain business operations.
-For each method we will:  
-1. annotate *order* using *@EntityRef*
-2. specify default behavior as throwing *UnsupportedOperationException*  
-   (so the subclass can choose, which method it will implement)
+
+*OrderManager* will contain:
+- constructor *createOrder*  
+- method *startOrder*
+- method *finishOrder*
+- method *orderPaymentDone*
+- method *orderPackagingDone*
+
+All instance methods contains reference to current order (similar to java *this* reference).  
+The *order *reference is annotated using *@EntityRef* and it is wrapped inside *Source*.
+
+All methods have default behavior as throwing *UnsupportedOperationException*  
+(so the subclass can choose, which method it will implement).
 
 ```
 public interface OrderManager {
-    public default void startOrder(@EntityRef OrderEntity order) {
+    public default Long createOrder(String name) {
         throw new UnsupportedOperationException();
     }
 
-    public default void finishOrder(@EntityRef OrderEntity order) {
+    public default void startOrder(@EntityRef Source<OrderEntity> order) {
         throw new UnsupportedOperationException();
     }
 
-    public default void orderPaymentDone(@EntityRef OrderEntity order) {
+    public default void finishOrder(@EntityRef Source<OrderEntity> order) {
         throw new UnsupportedOperationException();
     }
 
-    public default void orderPackagingDone(@EntityRef OrderEntity order) {
+    public default void orderPaymentDone(@EntityRef Source<OrderEntity> order) {
+        throw new UnsupportedOperationException();
+    }
+
+    public default void orderPackagingDone(@EntityRef Source<OrderEntity> order) {
         throw new UnsupportedOperationException();
     }
 }
