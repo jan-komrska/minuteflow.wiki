@@ -50,7 +50,7 @@ Then we will create interface *OrderManager*, which will contain methods for *Or
 - method *orderPackagingDone*
 
 All instance methods should specify a reference to the current *order* (similar to java *this* reference).  
-This reference should be annotated using *@EntityRef* and it is wrapped inside *Source*.
+This reference should be annotated using *@EntityRef* and it should be wrapped inside *Source*.
 
 Additionally all interface methods should have default behavior  
 (so the implementation can override only one specific method).
@@ -84,7 +84,7 @@ public interface OrderManager {
 Now we can implement *OrderConfiguration* with states and high-level business logic.  
 *OrderConfiguration* will be spring-boot *@Configuration* with following annotations:
 1. import *MinuteFlowConfiguration*
-2. register *OrderManager*
+2. register *OrderManager* with a reference to static state used by constructor
 3. register *OrderEntity* with *OrderEntityRepository* and bind it to all order states
 
 ```
@@ -103,12 +103,17 @@ Then we will define states as spring beans with mapping to the *order* entity:
 
 ```
     @Bean
-    public State orderStatePaymentDone() {
+    public State orderStateConstructor() {
+        return new BaseState();
+    }
+
+    @Bean
+    public State orderStateOpen() {
         return new BasePropertyState().withStateNameProperty("states");
     }
 
     @Bean
-    public State orderStatePackagingDone() {
+    public State orderStateDone() {
         return new BasePropertyState().withStateNameProperty("states");
     }
     ...
@@ -127,17 +132,35 @@ The workflow service is a standard service and it can use any *spring-boot* func
 (dependency injection, asynchronous processing, O/R mapping, etc.):
 
 ```
-    @ControllerRef(type = ControllerRefType.AND, value = { "orderStatePaymentDone", "orderStatePackagingDone" })
+    @ControllerRef("orderStateConstructor")
     @Bean
-    public OrderManager orderManagerStatePaPDone(@Autowired StateManager stateManager) {
+    public OrderManager orderManagerStateConstructor( //
+            @Autowired OrderEntityRepository orderEntityRepository, @Autowired StateManager stateManager) {
         return new OrderManager() {
             @Override
             @ActionRef
-            public void finishOrder(OrderEntity order) {
-                log.info("finishOrder: " + order);
+            public Long createOrder(String name) {
+                OrderEntity orderEntity = new OrderEntity();
+                orderEntity.setName(name);
+                stateManager.setStates(orderEntity, orderStateOpen());
+                //
+                orderEntity = orderEntityRepository.save(orderEntity);
+                return orderEntity.getId();
+            }
+        };
+    }
+
+    @ControllerRef("orderStateOpen")
+    @Bean
+    public OrderManager orderManagerStateOpen(@Autowired StateManager stateManager) {
+        return new OrderManager() {
+            @Override
+            @ActionRef
+            public void startOrder(Source<OrderEntity> order) {
+                log.info("startOrder: " + order);
                 stateManager.updateState(order, //
-                        new State[] { orderStatePaymentDone(), orderStatePackagingDone() }, //
-                        new State[] { orderStateDone() } //
+                        new State[] { orderStateOpen() }, //
+                        new State[] { orderStatePaymentRequested(), orderStatePackagingRequested() } //
                 );
                 log.info("  - updated: " + order);
             }
