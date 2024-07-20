@@ -177,22 +177,11 @@ Now the client can use the new workflow:
     @Autowired
     private OrderManager orderManager;
 
-    @Autowired
-    private StateManager stateManager;
-
-    @Autowired
-    @Qualifier("orderStateOpen")
-    private State orderStateOpen;
-
     public void orderManagerExample() {
-        OrderEntity orderEntity = new OrderEntity();
-        orderEntity.setId(2L);
-        orderEntity.setName("Order lunch");
-        stateManager.setStates(orderEntity, Set.of(orderStateOpen));
-        //
-        orderManager.startOrder(orderEntity);
-        orderManager.orderPaymentDone(orderEntity);
-        orderManager.orderPackagingDone(orderEntity);
+        Long id = orderManager.createOrder("Order lunch");
+        orderManager.startOrder(Source.withParameters(id));
+        orderManager.orderPaymentDone(Source.withParameters(id));
+        orderManager.orderPackagingDone(Source.withParameters(id));
     }
 ```
 
@@ -200,6 +189,6 @@ Now the client can use the new workflow:
 
 For more details please check sources:
 - [OrderEntity.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/multi/OrderEntity.java)
+- [OrderEntity.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/multi/OrderEntityRepository.java)
 - [OrderManager.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/multi/OrderManager.java)
 - [OrderFlowConfiguration.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/multi/OrderFlowConfiguration.java)
-
