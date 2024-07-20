@@ -84,7 +84,7 @@ public interface OrderManager {
 Now we can implement *OrderConfiguration* with states and high-level business logic.  
 *OrderConfiguration* will be spring-boot *@Configuration* with following annotations:
 1. import *MinuteFlowConfiguration*
-2. register *OrderManager* with a reference to static state used by constructor
+2. register *OrderManager* with a reference to a static state used by the constructor
 3. register *OrderEntity* with *OrderEntityRepository* and bind it to all order states
 
 ```
