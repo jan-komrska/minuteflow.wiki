@@ -19,10 +19,12 @@ or three examples in *test-application* module in the repository.
 
 ## Tutorial
 
-Please check following examples:
+Please check following basic examples:
 1. [simple OOP example](https://github.com/jan-komrska/minuteflow/wiki/OOP-Example)
-2. [simple workflow example](https://github.com/jan-komrska/minuteflow/wiki/Simple-Example)
-3. [domain entity with lifecycle workflow](https://github.com/jan-komrska/minuteflow/wiki/Parallel-States-Example)
+2. [simple workflow example](https://github.com/jan-komrska/minuteflow/wiki/Workflow-Example)
+
+Please check following advanced examples:
+3. [domain entity with lifecycle workflow](https://github.com/jan-komrska/minuteflow/wiki/Domain-Entity-Example)
 
 ## Installation
 
