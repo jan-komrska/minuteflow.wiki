@@ -42,7 +42,7 @@ CREATE TABLE tstapp_order (
 
 ### Operations
 
-Then we will create interface *OrderManager*, which will contain methods for *order* entity:
+Then we will create interface *OrderManager*, which will contain methods for *Order* entity:
 - constructor *createOrder*  
 - method *startOrder*
 - method *finishOrder*
@@ -50,10 +50,10 @@ Then we will create interface *OrderManager*, which will contain methods for *or
 - method *orderPackagingDone*
 
 All instance methods should specify a reference to the current *order* (similar to java *this* reference).  
-A such reference is annotated using *@EntityRef* and it is wrapped inside *Source*.
+This reference should be annotated using *@EntityRef* and it is wrapped inside *Source*.
 
-Additionally all methods should specify default behavior as throwing *UnsupportedOperationException*  
-(so the subclass can choose, which method it will implement).
+Additionally all interface methods should have default behavior  
+(so the implementation can override only one specific method).
 
 ```
 public interface OrderManager {
@@ -85,14 +85,15 @@ Now we can implement *OrderConfiguration* with states and high-level business lo
 *OrderConfiguration* will be spring-boot *@Configuration* with following annotations:
 1. import *MinuteFlowConfiguration*
 2. register *OrderManager*
-3. register *OrderEntity* and bind it to all order states
+3. register *OrderEntity* with *OrderEntityRepository* and bind it to all order states
 
 ```
 @Slf4j
 @Configuration
 @Import(MinuteFlowConfiguration.class)
-@MinuteServiceRef(OrderManager.class)
-@MinuteEntityRef(entityClass = OrderEntity.class, statePattern = { "orderState*", "orderManager*" })
+@MinuteServiceRef(serviceClass = OrderManager.class, staticState = "orderStateConstructor")
+@MinuteEntityRef(entityClass = OrderEntity.class, statePattern = { "orderState*", "orderManager*" }, //
+        repositoryClass = OrderEntityRepository.class, defaultFindMethod = "findById")
 public class OrderFlowConfiguration {
 ```
 
