@@ -189,6 +189,6 @@ Now the client can use the new workflow:
 
 For more details please check sources:
 - [OrderEntity.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/multi/OrderEntity.java)
-- [OrderEntity.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/multi/OrderEntityRepository.java)
+- [OrderEntityRepository.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/multi/OrderEntityRepository.java)
 - [OrderManager.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/multi/OrderManager.java)
 - [OrderFlowConfiguration.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/multi/OrderFlowConfiguration.java)
