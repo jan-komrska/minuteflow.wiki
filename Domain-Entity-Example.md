@@ -49,11 +49,11 @@ Then we will create interface *OrderManager*, which will contain methods for *Or
 - method *orderPaymentDone*
 - method *orderPackagingDone*
 
-All instance methods should specify a reference to the current *order* (similar to java *this* reference).  
-This reference should be annotated using *@EntityRef* and it should be wrapped inside *Source*.
+All instance methods should specify a reference to the current *order* (similar to java *this* reference),  
+which is annotated using *@EntityRef* and which is wrapped inside *Source*.
 
 Additionally all interface methods should have default behavior  
-(so the implementation can override only one specific method).
+(so the implementation class can decide, which methods it will implement).
 
 ```
 public interface OrderManager {
