@@ -4,7 +4,7 @@ The following example explains, how to create *domain entity* with *lifecycle wo
 
 The *domain entities* are usually objects in the hearth of micro-services and the micro-service
 should manage both *domain entity* and its *lifecycle workflow*. The following example shows,
-how to create and manage a such entity with *spring-boot* and *![minuteflow](https://github.com/jan-komrska/minuteflow)* library.
+how to create and manage a such entity with *spring-boot* and ![minuteflow](https://github.com/jan-komrska/minuteflow) library.
 
 ## Example
 ![UML diagram of domain entity lifecycle](images/domain-entity-example.png)
