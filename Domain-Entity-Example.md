@@ -151,7 +151,7 @@ The method will create new *order* in state *orderStateOpen* and then it will re
 ```
 
 As you can see the client will have no direct access to *order*.  
-Instead of it the client will use *id* to invoke instance methods (*encapsulation*).
+Instead of it the client will use *order.id* to invoke instance methods (*encapsulation*).
 
 ```
     public void orderManagerExample() {
