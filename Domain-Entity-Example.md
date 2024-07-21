@@ -53,7 +53,7 @@ CREATE TABLE tstapp_order (
 );
 ```
 
-### Operations
+### Declaration Of Methods
 
 Then we will create interface *OrderManager*, which will contain methods for *Order* entity:
 - constructor *createOrder*  
