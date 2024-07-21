@@ -10,8 +10,8 @@ how to create and manage a such entity with *spring-boot* and *[minuteflow](http
 
 Let's have simple *Order* entity with *id*, *name* and the following lifecycle (see activity diagram below).
 
-As you can see some activities should be triggered be the client (for example *startOrder*), but other activities  
-should be triggered automatically, when the flow reaches the proper state (for example *finishOrder*).
+As you can see some activities should be triggered by the client (for example *startOrder*), but other activities  
+should be triggered automatically, when the workflow reaches the proper state (for example *finishOrder*).
 
 Additionally *order* can also have multiple parallel *states* at the same time  
 (for example *PACKAKING_REQUESTED* and *PAYMENT_REQUESTED*).
@@ -200,6 +200,9 @@ We will create service *orderManagerStateOpen* and we will bind it to state *ord
 The service will implement *startOrder* method (it should be annotated with *@ActionRef*)  
 and in the method we will update the state of the *order* using *stateManager*.
 
+The service *orderManagerStateOpen* is a standard bean and it can use any *spring-boot* functionality  
+(dependency injection, asynchronous processing, O/R mapping, etc.):
+
 ```
     @ControllerRef("orderStateOpen")
     @Bean
@@ -229,6 +232,64 @@ to the service, which is bound to this state (which is *orderManagerStateOpen*).
         Long id = orderManager.createOrder("Order lunch");
         orderManager.startOrder(Source.withParameters(id));
         ...
+    }
+```
+
+### Self Invocation
+
+The activities in the workflow can classified into two categories:
+- activities triggered by the client (for example *startOrder*)
+- activities triggered automatically, when the workflow reaches the proper state (for example *finishOrder*)
+
+In out case the second type of activities is triggered from workflow using self invocation.
+In order to invoke its own activity, the workflow will use the same API as client:
+- autowire *orderManager* and invoke its method *finishOrder*
+
+In the example below you can see two activities with self invocation: *orderPaymentDone* and *orderPackagingDone*.
+
+```
+    @ControllerRef("orderStatePaymentRequested")
+    @Bean
+    public OrderManager orderManagerStatePaymentRequested() {
+        return new OrderManager() {
+            @Autowired
+            private OrderManager orderManager;
+
+            @Autowired
+            private StateManager stateManager;
+
+            @Override
+            @ActionRef
+            public void orderPaymentDone(Source<OrderEntity> order) {
+                log.info("orderPaymentDone: " + order);
+                stateManager.updateState(order, orderStatePaymentRequested(), orderStatePaymentDone());
+                log.info("  - updated: " + order);
+                //
+                orderManager.finishOrder(order);
+            }
+        };
+    }
+
+    @ControllerRef("orderStatePackagingRequested")
+    @Bean
+    public OrderManager orderManagerStatePackagingRequested() {
+        return new OrderManager() {
+            @Autowired
+            private OrderManager orderManager;
+
+            @Autowired
+            private StateManager stateManager;
+
+            @Override
+            @ActionRef
+            public void orderPackagingDone(Source<OrderEntity> order) {
+                log.info("orderPackagingDone: " + order);
+                stateManager.updateState(order, orderStatePackagingRequested(), orderStatePackagingDone());
+                log.info("  - updated: " + order);
+                //
+                orderManager.finishOrder(order);
+            }
+        };
     }
 ```
 
