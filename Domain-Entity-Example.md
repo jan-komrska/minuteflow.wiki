@@ -205,24 +205,6 @@ The workflow service is a standard service and it can use any *spring-boot* func
 (dependency injection, asynchronous processing, O/R mapping, etc.):
 
 ```
-    @ControllerRef("orderStateConstructor")
-    @Bean
-    public OrderManager orderManagerStateConstructor( //
-            @Autowired OrderEntityRepository orderEntityRepository, @Autowired StateManager stateManager) {
-        return new OrderManager() {
-            @Override
-            @ActionRef
-            public Long createOrder(String name) {
-                OrderEntity orderEntity = new OrderEntity();
-                orderEntity.setName(name);
-                stateManager.setStates(orderEntity, orderStateOpen());
-                //
-                orderEntity = orderEntityRepository.save(orderEntity);
-                return orderEntity.getId();
-            }
-        };
-    }
-
     @ControllerRef("orderStateOpen")
     @Bean
     public OrderManager orderManagerStateOpen(@Autowired StateManager stateManager) {
@@ -239,7 +221,79 @@ The workflow service is a standard service and it can use any *spring-boot* func
             }
         };
     }
-    ...
+
+    @ControllerRef("orderStatePaymentRequested")
+    @Bean
+    public OrderManager orderManagerStatePaymentRequested() {
+        return new OrderManager() {
+            @Autowired
+            private OrderManager orderManager;
+
+            @Autowired
+            private StateManager stateManager;
+
+            @Override
+            @ActionRef
+            public void orderPaymentDone(Source<OrderEntity> order) {
+                log.info("orderPaymentDone: " + order);
+                stateManager.updateState(order, orderStatePaymentRequested(), orderStatePaymentDone());
+                log.info("  - updated: " + order);
+                //
+                orderManager.finishOrder(order);
+            }
+        };
+    }
+
+    @ControllerRef("orderStatePackagingRequested")
+    @Bean
+    public OrderManager orderManagerStatePackagingRequested() {
+        return new OrderManager() {
+            @Autowired
+            private OrderManager orderManager;
+
+            @Autowired
+            private StateManager stateManager;
+
+            @Override
+            @ActionRef
+            public void orderPackagingDone(Source<OrderEntity> order) {
+                log.info("orderPackagingDone: " + order);
+                stateManager.updateState(order, orderStatePackagingRequested(), orderStatePackagingDone());
+                log.info("  - updated: " + order);
+                //
+                orderManager.finishOrder(order);
+            }
+        };
+    }
+
+    @ControllerRef(type = ControllerRefType.AND, value = { "orderStatePaymentDone", "orderStatePackagingDone" })
+    @Bean
+    public OrderManager orderManagerStatePaPDone(@Autowired StateManager stateManager) {
+        return new OrderManager() {
+            @Override
+            @ActionRef
+            public void finishOrder(Source<OrderEntity> order) {
+                log.info("finishOrder: " + order);
+                stateManager.updateState(order, //
+                        new State[] { orderStatePaymentDone(), orderStatePackagingDone() }, //
+                        new State[] { orderStateDone() } //
+                );
+                log.info("  - updated: " + order);
+            }
+        };
+    }
+
+    @ControllerRef(type = ControllerRefType.NAND, value = { "orderStatePaymentDone", "orderStatePackagingDone" })
+    @Bean
+    public OrderManager orderManagerStatePaPNotDone() {
+        return new OrderManager() {
+            @Override
+            @ActionRef
+            public void finishOrder(Source<OrderEntity> order) {
+                // DO NOTHING
+            }
+        };
+    }
 ```
 
 ### Usage
