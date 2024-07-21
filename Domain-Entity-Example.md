@@ -8,7 +8,7 @@ how to create and manage a such entity with *spring-boot* and *[minuteflow](http
 
 ## Example
 
-Let's have simple *Order* entity with *id*, *name* and the following lifecycle (see activity diagram bellow).
+Let's have simple *Order* entity with *id*, *name* and the following lifecycle (see activity diagram below).
 
 As you can see some activities should be triggered be the client (for example *startOrder*), but other activities  
 should be triggered automatically, when the flow reaches the proper state (for example *finishOrder*).
@@ -162,11 +162,6 @@ Then we will define states as spring beans with mapping to the *order* entity:
 
 ```
     @Bean
-    public State orderStateConstructor() {
-        return new BaseState();
-    }
-
-    @Bean
     public State orderStateOpen() {
         return new BasePropertyState().withStateNameProperty("states");
     }
@@ -175,7 +170,26 @@ Then we will define states as spring beans with mapping to the *order* entity:
     public State orderStateDone() {
         return new BasePropertyState().withStateNameProperty("states");
     }
-    ...
+
+    @Bean
+    public State orderStatePaymentRequested() {
+        return new BasePropertyState().withStateNameProperty("states");
+    }
+
+    @Bean
+    public State orderStatePaymentDone() {
+        return new BasePropertyState().withStateNameProperty("states");
+    }
+
+    @Bean
+    public State orderStatePackagingRequested() {
+        return new BasePropertyState().withStateNameProperty("states");
+    }
+
+    @Bean
+    public State orderStatePackagingDone() {
+        return new BasePropertyState().withStateNameProperty("states");
+    }
 ```
 
 ### Behavior
