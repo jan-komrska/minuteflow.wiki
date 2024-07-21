@@ -101,12 +101,11 @@ public class OrderFlowConfiguration {
 
 We will start with implementation of the constructor *createOrder*.
 
-First we will create static state *orderStateCostructor* and then we will create  
-service *orderManagerStateConstructor*. The state and the service will be bound  
-together using *controller*.
+First we will create static state *orderStateCostructor* and service *orderManagerStateConstructor*.  
+The state and the service will be bound together using *controller*.
 
-The service will implement *createOrder* method and in the method it will create  
-a new *order* using *orderEntityRepository* and it will return its *id* to the client.  
+The service will implement *createOrder* method and in the method it will create a new *order*  
+using *orderEntityRepository* and it will return its *id* to the client.
 
 ```
     @Bean
@@ -133,8 +132,8 @@ a new *order* using *orderEntityRepository* and it will return its *id* to the c
     }
 ```
 
-As you can see the client will have no direct access to *order*. Instead of it the client has  
-*id* reference to *order* and he can use it to invoke instance using methods (*encapsulation*).
+As you can see the client will have no direct access to *order*.  
+Instead of it the client will use *id* to invoke instance methods (*encapsulation*).
 
 ```
     public void orderManagerExample() {
