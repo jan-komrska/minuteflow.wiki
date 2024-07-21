@@ -338,7 +338,7 @@ The reason is, that we can define two *finishOrder* activities:
 
 ### Usage
 
-Finally we have created *order* domain entity with its lifecycle workflow  
+Finally we have created *order* domain entity with whole lifecycle workflow  
 and now the client can create new *order* and invoke its methods:
 
 ```
