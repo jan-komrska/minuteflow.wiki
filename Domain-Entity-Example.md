@@ -63,9 +63,9 @@ Then we will create interface *OrderManager*, which will contain methods for *Or
 - method *orderPackagingDone*
 
 All instance methods should specify a reference to the current *order* (similar to java *this* reference),  
-which is annotated using *@EntityRef* and which is wrapped inside *Source*.
+which is annotated using *@EntityRef* and wrapped inside *Source*.
 
-Additionally all interface methods should have default behavior  
+Additionally all methods should have default behavior  
 (so the implementation class can decide, which methods it will implement).
 
 ```
