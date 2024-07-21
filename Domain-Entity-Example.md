@@ -97,6 +97,53 @@ Now we can implement *OrderConfiguration* with states and high-level business lo
 public class OrderFlowConfiguration {
 ```
 
+### Constructor
+
+We will start with implementation of the constructor *createOrder*.
+
+First we will create static state *orderStateCostructor* and then we will create  
+service *orderManagerStateConstructor*. The state and the service will be bound  
+together using *controller*.
+
+The service will implement *createOrder* method and in the method it will create  
+a new *order* using *orderEntityRepository* and it will return its *id* to the client.  
+
+```
+    @Bean
+    public State orderStateConstructor() {
+        return new BaseState();
+    }
+
+    @ControllerRef("orderStateConstructor")
+    @Bean
+    public OrderManager orderManagerStateConstructor( //
+            @Autowired OrderEntityRepository orderEntityRepository, @Autowired StateManager stateManager) {
+        return new OrderManager() {
+            @Override
+            @ActionRef
+            public Long createOrder(String name) {
+                OrderEntity orderEntity = new OrderEntity();
+                orderEntity.setName(name);
+                stateManager.setStates(orderEntity, orderStateOpen());
+                //
+                orderEntity = orderEntityRepository.save(orderEntity);
+                return orderEntity.getId();
+            }
+        };
+    }
+```
+
+As you can see the client will have no direct access to *order*. Instead of it the client has  
+*id* reference to *order* and he can use it to invoke instance using methods (*encapsulation*).
+
+```
+    public void orderManagerExample() {
+        Long id = orderManager.createOrder("Order lunch");
+        orderManager.startOrder(Source.withParameters(id));
+        ...
+    }
+```
+
 ### States
 
 Then we will define states as spring beans with mapping to the *order* entity:
