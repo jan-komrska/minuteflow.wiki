@@ -293,80 +293,18 @@ In the example below you can see two activities with self invocation: *orderPaym
     }
 ```
 
-### Behavior
+### Activities Bound To Multiple States
 
-For each state we will implement behavior (as was specified in the diagram).
+As was mentioned above *finishOrder* activity should be triggered only if *order* contains both states  
+*orderStatePackagingRequested* and *orderStatePackagingDone*, but we are invoking *finishOrder* without  
+checking which states are active.
 
-The behavior will be specified by the workflow service:
-1. business methods will be annotated using *@ActionRef*
-2. the service will use *stateManager* to update the state of the *order*
-3. the *service* will be bound to specified states by the *controller*
-
-The workflow service is a standard service and it can use any *spring-boot* functionality  
-(dependency injection, asynchronous processing, O/R mapping, etc.):
+The reason is, that we can define two *finishOrder* activities:
+1. standard *finishOrder* activity, which will change *order* state to *orderDone*
+   (used when *order* contains both states *orderStatePackagingRequested* and *orderStatePackagingDone*)
+2. empty *finishOrder* activity (used otherwise)
 
 ```
-    @ControllerRef("orderStateOpen")
-    @Bean
-    public OrderManager orderManagerStateOpen(@Autowired StateManager stateManager) {
-        return new OrderManager() {
-            @Override
-            @ActionRef
-            public void startOrder(Source<OrderEntity> order) {
-                log.info("startOrder: " + order);
-                stateManager.updateState(order, //
-                        new State[] { orderStateOpen() }, //
-                        new State[] { orderStatePaymentRequested(), orderStatePackagingRequested() } //
-                );
-                log.info("  - updated: " + order);
-            }
-        };
-    }
-
-    @ControllerRef("orderStatePaymentRequested")
-    @Bean
-    public OrderManager orderManagerStatePaymentRequested() {
-        return new OrderManager() {
-            @Autowired
-            private OrderManager orderManager;
-
-            @Autowired
-            private StateManager stateManager;
-
-            @Override
-            @ActionRef
-            public void orderPaymentDone(Source<OrderEntity> order) {
-                log.info("orderPaymentDone: " + order);
-                stateManager.updateState(order, orderStatePaymentRequested(), orderStatePaymentDone());
-                log.info("  - updated: " + order);
-                //
-                orderManager.finishOrder(order);
-            }
-        };
-    }
-
-    @ControllerRef("orderStatePackagingRequested")
-    @Bean
-    public OrderManager orderManagerStatePackagingRequested() {
-        return new OrderManager() {
-            @Autowired
-            private OrderManager orderManager;
-
-            @Autowired
-            private StateManager stateManager;
-
-            @Override
-            @ActionRef
-            public void orderPackagingDone(Source<OrderEntity> order) {
-                log.info("orderPackagingDone: " + order);
-                stateManager.updateState(order, orderStatePackagingRequested(), orderStatePackagingDone());
-                log.info("  - updated: " + order);
-                //
-                orderManager.finishOrder(order);
-            }
-        };
-    }
-
     @ControllerRef(type = ControllerRefType.AND, value = { "orderStatePaymentDone", "orderStatePackagingDone" })
     @Bean
     public OrderManager orderManagerStatePaPDone(@Autowired StateManager stateManager) {
@@ -399,7 +337,8 @@ The workflow service is a standard service and it can use any *spring-boot* func
 
 ### Usage
 
-Now the client can use the new workflow:
+Finally we have created *order* domain entity with its lifecycle workflow  
+and now the client can create new *order* and invoke its methods:
 
 ```
     @Autowired
