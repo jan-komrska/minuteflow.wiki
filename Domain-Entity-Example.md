@@ -300,9 +300,10 @@ As was mentioned above *finishOrder* activity should be triggered only if *order
 checking which states are active.
 
 The reason is, that we can define two *finishOrder* activities:
-1. standard *finishOrder* activity, which will change *order* state to *orderDone*
+1. standard *finishOrder* activity, which will change *order* state to *orderDone*  
    (used when *order* contains both states *orderStatePackagingRequested* and *orderStatePackagingDone*)
-2. empty *finishOrder* activity (used otherwise)
+2. empty *finishOrder* activity  
+   (used otherwise)
 
 ```
     @ControllerRef(type = ControllerRefType.AND, value = { "orderStatePaymentDone", "orderStatePackagingDone" })
