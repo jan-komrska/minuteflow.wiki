@@ -156,9 +156,9 @@ Instead of it the client will use *id* to invoke instance methods (*encapsulatio
     }
 ```
 
-### States
+### Lifecycle States
 
-Then we will define states as spring beans with mapping to the *order* entity:
+Then we will define states as spring beans with mapping to the *order* entity (see activity diagram in the beginning):
 
 ```
     @Bean
@@ -189,6 +189,47 @@ Then we will define states as spring beans with mapping to the *order* entity:
     @Bean
     public State orderStatePackagingDone() {
         return new BasePropertyState().withStateNameProperty("states");
+    }
+```
+
+### Implementation Of The First Activity
+
+Now we can start with implementation of the first activity *startOrder*.
+
+We will create service *orderManagerStateOpen* and we will bind it to state *orderStateOpen* using *controller*.
+The service will implement *startOrder* method (it should be annotated with *@ActionRef*)  
+and in the method we will update the state of the *order* using *stateManager*.
+
+```
+    @ControllerRef("orderStateOpen")
+    @Bean
+    public OrderManager orderManagerStateOpen(@Autowired StateManager stateManager) {
+        return new OrderManager() {
+            @Override
+            @ActionRef
+            public void startOrder(Source<OrderEntity> order) {
+                log.info("startOrder: " + order);
+                stateManager.updateState(order, //
+                        new State[] { orderStateOpen() }, //
+                        new State[] { orderStatePaymentRequested(), orderStatePackagingRequested() } //
+                );
+                log.info("  - updated: " + order);
+            }
+        };
+    }
+```
+
+As was mentioned earlier the client will invoke *orderManager.startOrder* only with *id*.  
+Upon receiving the request the framework will obtain *order* from *orderEntityRepository*  
+and it will put loaded *order* into *source*. Then the framework will check the current state  
+of *order* (which is *orderStateOpen*) and finally the framework will forward the request  
+to the service, which is bound to this state (which is *orderManagerStateOpen*).
+
+```
+    public void orderManagerExample() {
+        Long id = orderManager.createOrder("Order lunch");
+        orderManager.startOrder(Source.withParameters(id));
+        ...
     }
 ```
 
