@@ -196,7 +196,7 @@ Then we will define states as spring beans with mapping to the *order* entity (s
 
 Now we can start with implementation of the first activity *startOrder*.
 
-We will create service *orderManagerStateOpen* and we will bind it to state *orderStateOpen* using *controller*.
+We will create service *orderManagerStateOpen* and we will bind it to state *orderStateOpen* using *controller*.  
 The service will implement *startOrder* method (it should be annotated with *@ActionRef*)  
 and in the method we will update the state of the *order* using *stateManager*.
 
@@ -219,10 +219,9 @@ and in the method we will update the state of the *order* using *stateManager*.
     }
 ```
 
-As was mentioned earlier the client will invoke *orderManager.startOrder* only with *id*.  
-Upon receiving the request the framework will obtain *order* from *orderEntityRepository*  
-and it will put loaded *order* into *source*. Then the framework will check the current state  
-of *order* (which is *orderStateOpen*) and finally the framework will forward the request  
+As was mentioned earlier the client will invoke *orderManager.startOrder* only with *id*. Upon receiving the request  
+the framework will obtain *order* from *orderEntityRepository* and it will put loaded *order* into *source*.  
+Then the framework will check the state of *order* (which is *orderStateOpen*) and it will forward the request  
 to the service, which is bound to this state (which is *orderManagerStateOpen*).
 
 ```
