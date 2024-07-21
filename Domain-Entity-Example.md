@@ -2,16 +2,19 @@
 
 The following example explains, how to create *domain entity* with *lifecycle workflow*.
 
-The *domain entities* are usually objects in the hearth of micro-services and the micro-service
-should manage both *domain entity* and its *lifecycle workflow*. The following example shows,
+The *domain entities* are usually objects in the hearth of micro-services and the micro-service  
+should manage both *domain entity* and its *lifecycle workflow*. The following example shows,  
 how to create and manage a such entity with *spring-boot* and *[minuteflow](https://github.com/jan-komrska/minuteflow)* library.
 
 ## Example
 
-Let's have simple *Order* entity with *id*, *name* and following lifecycle (see activity diagram bellow).  
-As you can see in the diagram some activities should be invoked directly be the client (for example *startOrder*),  
-but other activities should be invoked automatically, when the flow reaches the proper state (for example *finishOrder*).  
-Additionally *order* can have multiple parallel *states* at the same time.
+Let's have simple *Order* entity with *id*, *name* and the following lifecycle (see activity diagram bellow).
+
+As you can see some activities should be triggered be the client (for example *startOrder*), but other activities  
+should be triggered automatically, when the flow reaches the proper state (for example *finishOrder*).
+
+Additionally *order* can also have multiple parallel *states* at the same time  
+(for example *PACKAKING_REQUESTED* and *PAYMENT_REQUESTED*).
 
 ![UML diagram of domain entity lifecycle](images/domain-entity-example.png)
 
