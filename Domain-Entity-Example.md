@@ -118,7 +118,7 @@ First we will create static state *orderStateCostructor* and service *orderManag
 The state and the service will be bound together using *controller*.
 
 The service will implement *createOrder* method (it should be annotated with *@ActionRef*).  
-The method will create a new *order* using *orderEntityRepository* and it will return *order.id*.
+The method will create new *order* in state *orderStateOpen* and then it will return *order.id*.
 
 ```
     @Bean
