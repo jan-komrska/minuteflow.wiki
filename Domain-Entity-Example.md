@@ -1,8 +1,11 @@
 ## Description
 
-In this example we will implement the following workflow  
-(the whole source code is in *test-application* package *org.minuteflow.tstapp.multi*):
+The following example explains, how to create *domain entity with lifecycle workflow*.  
+The *domain entities* are usually objects in the core of micro-services and the micro-service
+should manage both *domain entity* and its *lifecycle workflow*. The following example shows,
+how to create / manage a such entity with *spring-boot* and *minuteflow* library.
 
+### Example
 ![UML diagram of domain entity lifecycle](images/domain-entity-example.png)
 
 ### Entity
