@@ -117,8 +117,9 @@ We will start with implementation of the constructor *createOrder*.
 First we will create static state *orderStateCostructor* and service *orderManagerStateConstructor*.  
 The state and the service will be bound together using *controller*.
 
-The service will implement *createOrder* method and in the method it will create a new *order*  
-using *orderEntityRepository* and it will return its *id* to the client.
+The service will implement *createOrder* method (it should be annotated with *@ActionRef*).  
+In the method it will create a new *order* using *orderEntityRepository*
+and the method should return its *id* to the client.
 
 ```
     @Bean
