@@ -241,8 +241,8 @@ The activities in the workflow can classified into two categories:
 1. activities triggered by the client (for example *startOrder*)
 2. activities triggered automatically, when the workflow reaches the proper state (for example *finishOrder*)
 
-In out case the second type of activities is triggered from workflow using self invocation.
-In order to invoke its own activity, the workflow will use the same API as client
+In out case the second type of activities is triggered from workflow using self invocation.  
+In order to invoke its own activity, the workflow will use the same API as client  
 (it should autowire *orderManager* and invoke its method *finishOrder*).
 
 In the example below you can see two activities with self invocation: *orderPaymentDone* and *orderPackagingDone*.
