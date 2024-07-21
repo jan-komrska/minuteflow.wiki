@@ -163,7 +163,7 @@ Instead of it the client will use *order.id* to invoke instance methods (*encaps
 
 ### Lifecycle States
 
-Then we will define states as spring beans with mapping to the *order* entity (see activity diagram in the beginning):
+Then we will define lifecycle states as beans with mapping to the *order* entity:
 
 ```
     @Bean
