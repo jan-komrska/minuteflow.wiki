@@ -1,4 +1,4 @@
-## Description
+## Description (IN-PROGRESS)
 
 In this example we will show, how can we separate domain entities  
 from the rest of the application using *JPA* encapsulation:
@@ -31,6 +31,9 @@ public class FileEntity {
 
     @Enumerated(EnumType.STRING)
     private FileEntityType type;
+}
+
+public interface FileEntityRepository extends JpaRepository<FileEntity, Long> {
 }
 ```
 
@@ -146,3 +149,61 @@ Now we can implement constructor and destructor.
         };
     }
 ```
+
+### Implementation Of Methods
+
+Now we can implement methods for each subclass.
+
+```
+    @ControllerRef("fileStatePdf")
+    @Bean
+    public FileManager fileManagerStatePdf() {
+        return new FileManager() {
+            @ActionRef
+            @Override
+            public void print(Source<FileEntity> fileEntity) {
+                log.info("printing PDF file: " + fileEntity);
+            }
+        };
+    }
+
+    @ControllerRef("fileStateHtml")
+    @Bean
+    public FileManager fileManagerStateHtml() {
+        return new FileManager() {
+            @ActionRef
+            @Override
+            public void print(Source<FileEntity> fileEntity) {
+                log.info("printing HTML file: " + fileEntity);
+            }
+        };
+    }
+```
+
+### Usage
+
+Finally we have created *file* domain entity and now the client can create new *file* and invoke its methods:
+
+```
+    @Autowired
+    private FileManager fileManager;
+
+    public void fileManagerExample() {
+        Source<FileEntity> pdfBook = fileManager.create("book.pdf", FileEntityType.PDF);
+        fileManager.print(pdfBook);
+        fileManager.delete(pdfBook);
+        //
+        Source<FileEntity> htmlPage = fileManager.create("page.html", FileEntityType.HTML);
+        fileManager.print(htmlPage);
+        fileManager.delete(htmlPage);
+    }
+```
+
+### Sources
+
+For more details please check sources:
+- [FileEntity.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/jpa/FileEntity.java)
+- [FileEntityType.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/jpa/FileEntityType.java)
+- [FileEntityRepository.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/jpa/FileEntityRepository.java)
+- [FileManager.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/jpa/FileManager.java)
+- [FileConfiguration.java](https://github.com/jan-komrska/minuteflow/blob/master/test-application/src/main/java/org/minuteflow/tstapp/jpa/FileConfiguration.java)
