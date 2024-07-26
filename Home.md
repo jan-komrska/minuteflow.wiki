@@ -15,7 +15,7 @@ of the embedded workflow in micro-services  (see [simple workflow example](https
 2. Spring-Boot 3.0.13
 
 For more info please check project [wiki](https://github.com/jan-komrska/minuteflow/wiki)
-or three examples in *test-application* module in the repository.
+or examples in *test-application* module in the repository.
 
 ## Tutorial
 
