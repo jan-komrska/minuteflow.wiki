@@ -1,4 +1,4 @@
-## Description (IN-PROGRESS)
+## Description
 
 In this example we will show, how we can implement *File* domain entities  
 and separate them from the rest of the application using *JPA* encapsulation.
@@ -165,6 +165,13 @@ The service will also implement *delete* method (it should be also annotated wit
 ### Implementation Of Methods
 
 Then we can implement *print* method for each subclass (state).
+
+We will create services *fileManagerStatePdf/Html* and we will bind them to states *fileStatePdf/Html*.  
+Services will implement *print* method (it should be annotated with *@ActionRef*).
+
+Both services are standard beans and they can use any *spring-boot* functionality  
+(dependency injection, asynchronous processing, O/R mapping, etc.):
+
 
 ```
     @ControllerRef("fileStatePdf")
