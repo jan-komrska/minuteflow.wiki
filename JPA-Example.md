@@ -1,7 +1,7 @@
 ## Description (IN-PROGRESS)
 
 In this example we will show, how we can implement *File* domain entities  
-and separate them from the rest of the application using *JPA* encapsulation:
+and separate them from the rest of the application using *JPA* encapsulation.
 
 The whole source code is in *test-application* package *org.minuteflow.tstapp.jpa*.
 
@@ -100,8 +100,8 @@ public class FileConfiguration {
 ### Classes
 
 Then we will define states, which will represent domain classes.  
-1. one (abstract) state for all *File* entities
-2. child states (for PDF files and HTML files) with mapping to type of *FileEntity*
+1. one (parent) state for all *File* entities
+2. two child states (for PDF files and HTML files) with mapping to the type of *FileEntity*
 
 ```
     @Bean
