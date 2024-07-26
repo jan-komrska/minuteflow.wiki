@@ -34,6 +34,15 @@ public class FileEntity {
 }
 ```
 
+with following provisioning *SQL*:
+```
+CREATE TABLE tstapp_file (
+    id        INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    name      VARCHAR(100) NOT NULL UNIQUE,
+    type      VARCHAR(50) NOT NULL
+);
+```
+
 ### Operations
 
 Then we will create interface *FileManager*, which will contain constructor, destructor
@@ -74,4 +83,27 @@ Now we can implement *FileConfiguration* with domain classes and high-level busi
 @MinuteEntityRef(entityClass = FileEntity.class, statePattern = { "fileState*" }, //
         repositoryClass = FileEntityRepository.class, defaultFindMethod = "findById")
 public class FileConfiguration {
+```
+
+### Classes
+
+Then we will define states, which will represent domain classes.  
+1. one (abstract) state for all *files*.  
+2. child states (for PDF files and HTML files) with mapping to *FileEntity*.
+
+```
+    @Bean
+    public State fileStateAny() {
+        return new BaseState();
+    }
+
+    @Bean
+    public State fileStatePdf() {
+        return new BasePropertyState(fileStateAny()).withProperty("type", FileEntityType.PDF);
+    }
+
+    @Bean
+    public State fileStateHtml() {
+        return new BasePropertyState(fileStateAny()).withProperty("type", FileEntityType.HTML);
+    }
 ```
