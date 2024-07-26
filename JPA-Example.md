@@ -1,15 +1,19 @@
 ## Description (IN-PROGRESS)
 
-In this example we will show, how can we separate domain entities  
-from the rest of the application using *JPA* encapsulation:
+In this example we will show, how we can implement file domain entities  
+and separate them from the rest of the application using *JPA* encapsulation:
 
 The whole source code is in *test-application* package *org.minuteflow.tstapp.jpa*.
+
+### Domain Model
+
+Let’s have following domain entities:
 
 ![UML diagram of domain entities](images/jpa-encapsulation-example.png)
 
 ### Entity
 
-First we will define *File* entity:
+First we will define *File* entity and repository:
 
 ```
 public enum FileEntityType {
