@@ -57,7 +57,7 @@ Then we will create interface *FileManager*, which will contain:
 - destructor *delete*
 - method *print*.
 
-All instance methods should specify a reference to the current *file* (similar to java *this* reference),  
+All methods should specify a reference to the current *file* entity (similar to java *this* reference),  
 which is annotated using *@EntityRef* and wrapped inside *Source*.
 
 Additionally all methods should have default behavior  
@@ -100,8 +100,8 @@ public class FileConfiguration {
 ### Classes
 
 Then we will define states, which will represent domain classes.  
-1. one (abstract) state for all *files*.  
-2. child states (for PDF files and HTML files) with mapping to *FileEntity*.
+1. one (abstract) state for all *file* entities
+2. child states (for PDF files and HTML files) with mapping to *FileEntity*
 
 ```
     @Bean
@@ -122,7 +122,7 @@ Then we will define states, which will represent domain classes.
 
 ### Constructor And Destructor
 
-Now we can implement constructor and destructor.
+Now we can implement *file* constructor and destructor.
 
 ```
     @ControllerRef("fileStateAny")
@@ -156,7 +156,7 @@ Now we can implement constructor and destructor.
 
 ### Implementation Of Methods
 
-Now we can implement methods for each subclass.
+Then we can implement specific methods for each subclass (state).
 
 ```
     @ControllerRef("fileStatePdf")
@@ -186,7 +186,8 @@ Now we can implement methods for each subclass.
 
 ### Usage
 
-Finally we have created *file* domain entity and now the client can create new *file* and invoke its methods:
+Finally we have created *file* domain entities with all methods  
+and now the client can create new *file* and invoke its methods:
 
 ```
     @Autowired
