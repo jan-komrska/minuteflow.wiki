@@ -45,11 +45,16 @@ CREATE TABLE tstapp_file (
 
 ### Operations
 
-Then we will create interface *FileManager*, which will contain constructor, destructor
-and business operations. For each method we will:  
-1. annotate *file* using *@EntityRef*
-2. specify default behavior as throwing *UnsupportedOperationException*  
-   (so the subclass can choose, which method it will implement)
+Then we will create interface *FileManager*, which will contain:
+- constructor *create*
+- destructor *delete*
+- method *print*.
+
+All instance methods should specify a reference to the current *file* (similar to java *this* reference),  
+which is annotated using *@EntityRef* and wrapped inside *Source*.
+
+Additionally all methods should have default behavior  
+(so the implementation class can decide, which methods it will implement).
 
 ```
 public interface FileManager {
@@ -105,5 +110,39 @@ Then we will define states, which will represent domain classes.
     @Bean
     public State fileStateHtml() {
         return new BasePropertyState(fileStateAny()).withProperty("type", FileEntityType.HTML);
+    }
+```
+
+### Constructor And Destructor
+
+Now we can implement constructor and destructor.
+
+```
+    @ControllerRef("fileStateAny")
+    @Bean
+    public FileManager fileManagerStateAny() {
+        return new FileManager() {
+            @Autowired
+            private FileEntityRepository fileEntityRepository;
+
+            @ActionRef
+            @Override
+            public Source<FileEntity> create(String name, FileEntityType type) {
+                FileEntity fileEntity = new FileEntity();
+                fileEntity.setName(name);
+                fileEntity.setType(type);
+                //
+                fileEntity = fileEntityRepository.save(fileEntity);
+                log.info("created file: " + fileEntity);
+                return Source.withParameters(fileEntity.getId());
+            }
+
+            @ActionRef
+            @Override
+            public void delete(Source<FileEntity> fileEntity) {
+                fileEntity.markForDelete();
+                log.info("deleted file: " + fileEntity);
+            }
+        };
     }
 ```
