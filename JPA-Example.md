@@ -1,9 +1,77 @@
 ## Description
 
 In this example we will show, how can we separate domain entities  
-from the rest of the application using JPA encapsulation:
+from the rest of the application using *JPA* encapsulation:
 
 The whole source code is in *test-application* package *org.minuteflow.tstapp.jpa*.
 
 ![UML diagram of domain entities](images/jpa-encapsulation-example.png)
 
+### Entity
+
+First we will define *File* entity:
+
+```
+public enum FileEntityType {
+    PDF, HTML
+}
+
+@Getter
+@Setter
+@NoArgsConstructor
+@ToString
+@Entity
+@Table(name = "tstapp_file")
+public class FileEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+
+    @Enumerated(EnumType.STRING)
+    private FileEntityType type;
+}
+```
+
+### Operations
+
+Then we will create interface *FileManager*, which will contain constructor, destructor
+and business operations. For each method we will:  
+1. annotate *file* using *@EntityRef*
+2. specify default behavior as throwing *UnsupportedOperationException*  
+   (so the subclass can choose, which method it will implement)
+
+```
+public interface FileManager {
+    public default Source<FileEntity> create(String name, FileEntityType type) {
+        throw new UnsupportedOperationException();
+    }
+
+    public default void print(@EntityRef Source<FileEntity> file) {
+        throw new UnsupportedOperationException();
+    }
+
+    public default void delete(@EntityRef Source<FileEntity> file) {
+        throw new UnsupportedOperationException();
+    }
+}
+```
+
+### Configuration
+
+Now we can implement *FileConfiguration* with domain classes and high-level business logic.  
+*FileConfiguration* will be spring-boot *@Configuration* with following annotations:
+1. import *MinuteFlowConfiguration*
+2. register *FileManager* with a reference to a static state used by the constructor
+3. register *FileEntity* and bind it to all file classes (states)
+
+```
+@Slf4j
+@Configuration
+@Import(MinuteFlowConfiguration.class)
+@MinuteServiceRef(serviceClass = FileManager.class, staticState = "fileStateAny")
+@MinuteEntityRef(entityClass = FileEntity.class, statePattern = { "fileState*" }, //
+        repositoryClass = FileEntityRepository.class, defaultFindMethod = "findById")
+public class FileConfiguration {
+```
