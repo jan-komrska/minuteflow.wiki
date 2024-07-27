@@ -1,4 +1,4 @@
-## Description (IN-PROGRESS)
+## Description
 
 In this example we will show, how we can implement *File* domain entities  
 and separate them from the rest of the application using *JPA* encapsulation.
@@ -162,6 +162,19 @@ The service will also implement *delete* method (it should be also annotated wit
         };
     }
 ```
+
+As you can see the client will have no direct access to *file* entity.  
+Instead of it the client will use the reference (*file.name* wrapped in *NullSource*)  
+in order to invoke instance methods (*encapsulation*).
+
+```
+    public void fileManagerExample() {
+        NullSource<FileEntity> pdfBook = fileManager.create("book.pdf", FileEntityType.PDF);
+        fileManager.print(pdfBook);
+        ...
+    }
+```
+
 
 ### Implementation Of Methods
 
