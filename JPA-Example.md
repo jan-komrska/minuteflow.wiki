@@ -38,6 +38,7 @@ public class FileEntity {
 }
 
 public interface FileEntityRepository extends JpaRepository<FileEntity, Long> {
+    public FileEntity findByName(String name);
 }
 ```
 
@@ -65,7 +66,7 @@ Additionally all methods should have default behavior
 
 ```
 public interface FileManager {
-    public default Source<FileEntity> create(String name, FileEntityType type) {
+    public default NullSource<FileEntity> create(String name, FileEntityType type) {
         throw new UnsupportedOperationException();
     }
 
@@ -142,14 +143,14 @@ The service will also implement *delete* method (it should be also annotated wit
 
             @ActionRef
             @Override
-            public Source<FileEntity> create(String name, FileEntityType type) {
+            public NullSource<FileEntity> create(String name, FileEntityType type) {
                 FileEntity fileEntity = new FileEntity();
                 fileEntity.setName(name);
                 fileEntity.setType(type);
                 //
                 fileEntity = fileEntityRepository.save(fileEntity);
                 log.info("created file: " + fileEntity);
-                return Source.withParameters(fileEntity.getId());
+                return Source.withNameAndParameters("findByName", fileEntity.getName());
             }
 
             @ActionRef
@@ -209,11 +210,11 @@ and now the client can create new *file* entity and invoke its methods:
     private FileManager fileManager;
 
     public void fileManagerExample() {
-        Source<FileEntity> pdfBook = fileManager.create("book.pdf", FileEntityType.PDF);
+        NullSource<FileEntity> pdfBook = fileManager.create("book.pdf", FileEntityType.PDF);
         fileManager.print(pdfBook);
         fileManager.delete(pdfBook);
         //
-        Source<FileEntity> htmlPage = fileManager.create("page.html", FileEntityType.HTML);
+        NullSource<FileEntity> htmlPage = fileManager.create("page.html", FileEntityType.HTML);
         fileManager.print(htmlPage);
         fileManager.delete(htmlPage);
     }
