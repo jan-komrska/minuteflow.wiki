@@ -127,7 +127,7 @@ Now we can implement *File* constructor and destructor.
 
 First will create service *fileManagerStateAny* and we will bind it to state *fileStateAny*.  
 The service will implement *create* method (it should be annotated with *@ActionRef*).  
-*Create* method will create new *file* entity and then it should return its *id* wrapped in *Source*.
+*Create* method will create new *file* entity and then it should return its *name* wrapped in *NullSource*.
 
 The service will also implement *delete* method (it should be also annotated with *@ActionRef*).  
 *Delete* method will mark the existing *file* entity for deletion.
