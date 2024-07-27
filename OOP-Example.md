@@ -1,10 +1,15 @@
 ## Description
 
-In this example we will show the support of object-oriented features for domain entities:
+In this example we will show, how to implement *Animal* domain model in *spring-boot*  
+with help of *MinuteFlow* library. The example presents following object-oriented features:
 - inheritance
 - polymorphism
 
 The whole source code is in *test-application* package *org.minuteflow.tstapp.oop*.
+
+### Domain Model
+
+Let’s have following domain entities:
 
 ![UML diagram of domain entities](images/oop-example.png)
 
