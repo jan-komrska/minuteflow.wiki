@@ -164,8 +164,7 @@ The service will also implement *delete* method (it should be also annotated wit
 ```
 
 As you can see the client will have no direct access to *file* entity.  
-Instead of it the client will use the reference (*file.name* wrapped in *NullSource*)  
-in order to invoke instance methods (*encapsulation*).
+Instead of it the client will use the *file.name* reference (*encapsulation*).
 
 ```
     public void fileManagerExample() {
