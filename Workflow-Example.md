@@ -1,7 +1,13 @@
 ## Description
 
-In this example we will implement the following simple workflow  
-(the whole source code is in *test-application* package *org.minuteflow.tstapp.simple*):
+In this example we will show, how to implement the simple *task* workflow  
+in *spring-boot* with help of *MinuteFlow* library.
+
+The whole source code is in *test-application* package *org.minuteflow.tstapp.simple*:
+
+### Activity Diagram
+
+Let's have simple *Task* entity with *id* and the following workflow (see activity diagram below).
 
 ![UML diagram of the simple workflow](images/simple-example.png)
 
