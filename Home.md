@@ -1,4 +1,4 @@
-> :warning: **minuteflow library is replaced by [casecore](https://github.com/jan-komrska/casecore)**
+> :warning: **minuteflow library is replaced by [casecore library](https://github.com/jan-komrska/casecore)**
 
 ## MinuteFlow
 
